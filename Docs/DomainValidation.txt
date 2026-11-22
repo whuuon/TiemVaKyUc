@@ -1,0 +1,16 @@
+Level 01: solved / 5 nodes / 6 ms
+Level 02: solved / 9 nodes / 1 ms
+Level 03: solved / 18 nodes / 2 ms
+Level 04: solved / 8 nodes / 1 ms
+Level 05: solved / 6 nodes / 2 ms
+Level 06: solved / 9 nodes / 2 ms
+Level 07: solved / 14 nodes / 4 ms
+Level 08: solved / 33 nodes / 5 ms
+Level 09: solved / 9 nodes / 2 ms
+Level 10: solved / 20 nodes / 3 ms
+Level 11: solved / 17 nodes / 3 ms
+Level 12: solved / 56 nodes / 6 ms
+Level 13: solved / 8 nodes / 5 ms
+Level 14: solved / 10 nodes / 4 ms
+Level 15: solved / 38 nodes / 4 ms
+PASS: 397 assertions. Domain tests use minimal Unity value-type stubs, not Unity Play Mode.
