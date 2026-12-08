@@ -1,0 +1,1662 @@
+{
+ "version": 1,
+ "chapterNames": [
+  "First Stitches",
+  "The Big Quilt",
+  "Odd Threads",
+  "Crossed Threads",
+  "Grand Finale"
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "name": "Picnic Blanket",
+   "title": "Learn the core loop (fill the frame with the pattern)",
+   "brief": "Fill the frame with one square pattern.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 134,
+   "mapY": 306,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    ".AA.",
+    ".AA.",
+    "BBCC",
+    "BBCC"
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 2,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 2,
+   "name": "Teddy's Ear",
+   "title": "Get used to Zoom, Undo and Restart",
+   "brief": "Use the 3-cell L pattern to cover the frame. Try zoom, undo and restart.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 181,
+   "mapY": 468,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "..AA",
+    ".BBA",
+    "CCB.",
+    ".C.."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 3,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 3,
+   "name": "Window Curtain",
+   "title": "Trace a route along the given frame",
+   "brief": "Bigger area, few patterns: the trick is to follow the frame's edge.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 228,
+   "mapY": 320,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "A.BB.",
+    "AAABC",
+    ".D.BC",
+    ".DECC",
+    "DDEEE"
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 4,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 4,
+   "name": "Rainy-Day Tote",
+   "title": "Trace a route along the given frame",
+   "brief": "One more pattern to place than the previous order.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 275,
+   "mapY": 482,
+   "width": 5,
+   "height": 4,
+   "grid": [
+    "AAABB",
+    "..C.B",
+    "..CCD",
+    "EEEDD"
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 5,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 5,
+   "name": "Porch Hammock",
+   "title": "Trace a route along the given frame",
+   "brief": "Use the 2 x 3 rectangle six times. Rotate it to fit each part of the frame.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 323,
+   "mapY": 334,
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "AAABBCC",
+    "AAABBCC",
+    ".DDBBCC",
+    ".DDEEE.",
+    ".DDEEE.",
+    "..FFF..",
+    "..FFF.."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 6,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 6,
+   "name": "Letter Pouch",
+   "title": "A new difficulty step: get comfortable rotating patterns",
+   "brief": "Large area with a single pattern; the frame hints where to rotate.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 370,
+   "mapY": 466,
+   "width": 6,
+   "height": 6,
+   "grid": [
+    "AAABBB",
+    "A.AB.B",
+    ".AABB.",
+    ".CC.DD",
+    "C.CD.D",
+    "CCCDDD"
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 7,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 7,
+   "name": "Father's Jacket",
+   "title": "Follow the frame and rotate with confidence",
+   "brief": "Large area with a single pattern; the frame hints the direction.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 417,
+   "mapY": 318,
+   "width": 5,
+   "height": 7,
+   "grid": [
+    "AA...",
+    "ABBBB",
+    "AABCB",
+    "ADCC.",
+    ".DDC.",
+    ".DCC.",
+    ".DD.."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 8,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 8,
+   "name": "Shopkeeper's Apron",
+   "title": "Follow the frame and rotate with confidence",
+   "brief": "Large area with a single pattern; the frame hints the direction.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 464,
+   "mapY": 480,
+   "width": 5,
+   "height": 7,
+   "grid": [
+    "AA...",
+    "AAABB",
+    "CCABB",
+    "CCBB.",
+    ".CCD.",
+    ".DDD.",
+    ".DD.."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 9,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 9,
+   "name": "Market Awning",
+   "title": "Predict pattern positions on a large frame",
+   "brief": "A larger area with one complex pattern.",
+   "difficulty": 4,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 618,
+   "mapY": 470,
+   "width": 11,
+   "height": 9,
+   "grid": [
+    "....A.A....",
+    "...AAAAA.B.",
+    "...CACBBBBB",
+    ".DCCCCCBEB.",
+    "DDDDDCFEEE.",
+    ".DGDGFFFE..",
+    ".GGGGGFEE..",
+    "..G...FFE..",
+    "......F...."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 10,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 10,
+   "name": "Many-Pocket Toy Bag",
+   "title": "Use every skill learned so far",
+   "brief": "Large area, small pattern.",
+   "difficulty": 5,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 0,
+   "mapX": 664,
+   "mapY": 632,
+   "width": 11,
+   "height": 11,
+   "grid": [
+    "....A.BBBC.",
+    "...DAEEEFC.",
+    "GGGDAHHHFC.",
+    "IIIDJJJ.FKL",
+    "MNOOOPQQQKL",
+    "MNRS.PTTTKL",
+    "MNRSUP..VVV",
+    "W.RSU..XXX.",
+    "WYYYUZ.aaa.",
+    "Wbbb.Zccc..",
+    "..dddZeee.."
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 11,
+   "provenance": "excel-image"
+  },
+  {
+   "id": 11,
+   "name": "School Scarf",
+   "title": "Dividing wall",
+   "brief": "A patch must lie entirely on one side of the wall.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 709,
+   "mapY": 484,
+   "width": 4,
+   "height": 2,
+   "grid": [
+    "AABB",
+    "AABB"
+   ],
+   "walls": [
+    "1,0|2,0",
+    "1,1|2,1"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "demo-authored"
+  },
+  {
+   "id": 12,
+   "name": "Kite Tail",
+   "title": "Walls with one easy shape",
+   "brief": "A small frame with the 3-cell L. Two short walls decide where each patch goes.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 755,
+   "mapY": 646,
+   "width": 4,
+   "height": 3,
+   "grid": [
+    "AABB",
+    "ACDB",
+    "CCDD"
+   ],
+   "walls": [
+    "0,1|0,2",
+    "3,1|3,2"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 13,
+   "name": "Pencil Case",
+   "title": "Walls on a notched frame",
+   "brief": "Same L pattern on a frame with cut corners. Read the walls before placing.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 801,
+   "mapY": 498,
+   "width": 5,
+   "height": 4,
+   "grid": [
+    "AABB.",
+    "ACBDD",
+    "CCEFD",
+    ".EEFF"
+   ],
+   "walls": [
+    "0,1|0,2",
+    "4,2|4,3"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 14,
+   "name": "Unfinished Canvas",
+   "title": "Walls around a hole",
+   "brief": "4-cell L patterns around a hole in the middle. The walls fence off the corners.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 847,
+   "mapY": 630,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "AABBB",
+    "CABDD",
+    "CA.ED",
+    "CCFED",
+    "FFFEE"
+   ],
+   "walls": [
+    "0,0|0,1",
+    "3,1|3,2"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 16,
+   "name": "Winter Mittens",
+   "title": "Rotate around a wall",
+   "brief": "The 2 x 3 rectangle again. Two wall pieces tell which way each one lies.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 892,
+   "mapY": 482,
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "AAABB..",
+    "AAABBCC",
+    "DDDBBCC",
+    "DDDEECC",
+    "FFFEEGG",
+    "FFFEEGG",
+    ".....GG"
+   ],
+   "walls": [
+    "3,2|3,3",
+    "4,2|4,3"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 15,
+   "name": "Promise Scarf",
+   "title": "One wall, two shapes",
+   "brief": "Straight and bent 3-cell patterns on a ragged frame. A single wall splits the work.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 938,
+   "mapY": 644,
+   "width": 6,
+   "height": 5,
+   "grid": [
+    ".AABB.",
+    "CCABDD",
+    ".CEFD.",
+    "GGEFFH",
+    "G.E.HH"
+   ],
+   "walls": [
+    "4,2|4,3"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 17,
+   "name": "Fair Banner",
+   "title": "A new shape, few walls",
+   "brief": "Large area with one 5-cell pattern. Only two walls, so plan the rows.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 1120,
+   "mapY": 320,
+   "width": 8,
+   "height": 5,
+   "grid": [
+    "AAABCDDD",
+    "AABBCCDD",
+    "EEBBCCFF",
+    "EEGGHHFF",
+    "EGGGHHHF"
+   ],
+   "walls": [
+    "2,0|3,0",
+    "6,4|7,4"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 18,
+   "name": "New Year Quilt",
+   "title": "Two shapes behind a gate",
+   "brief": "Two 5-cell patterns. Three wall pieces form the gate you must work around.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 1172,
+   "mapY": 482,
+   "width": 7,
+   "height": 6,
+   "grid": [
+    ".ABBBBC",
+    "AABCCCC",
+    "AADEEEE",
+    "FFDDDDE",
+    "FFGGHHH",
+    "FGGGHH."
+   ],
+   "walls": [
+    "0,5|1,5",
+    "5,0|6,0",
+    "5,3|6,3"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 19,
+   "name": "Old Wedding Dress",
+   "title": "Three shapes and broken walls",
+   "brief": "Three 4-cell patterns on a frame with gaps. Short walls break up the crossing.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 1223,
+   "mapY": 334,
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "AA.BB.C",
+    "DAAEBCC",
+    "DDEEBC.",
+    "DFFEGGG",
+    "FFHHGI.",
+    "JHHIIIK",
+    "JJJ.KKK"
+   ],
+   "walls": [
+    "0,4|0,5",
+    "1,4|1,5",
+    "5,3|5,4",
+    "5,5|6,5"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 20,
+   "name": "The Shop's Quilt",
+   "title": "Plan a big walled frame",
+   "brief": "Large frame, four 5-cell patterns and a few hedges (walls).",
+   "difficulty": 4,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 1,
+   "mapX": 1275,
+   "mapY": 496,
+   "width": 9,
+   "height": 8,
+   "grid": [
+    "AABBC..DD",
+    "AABCCCCDD",
+    "AEBFFFFD.",
+    "EEBGFHHHH",
+    "EIGGJJJKH",
+    "EIGJJKKKK",
+    ".IGLLMMM.",
+    "II..LLLMM"
+   ],
+   "walls": [
+    "0,2|0,3",
+    "3,0|4,0",
+    "6,4|7,4",
+    "6,7|7,7",
+    "7,4|8,4",
+    "8,4|8,5"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 21,
+   "name": "The Long Fence",
+   "title": "Every skill plus many walls",
+   "brief": "Big ragged frame of small 3-cell patterns, fenced by many walls.",
+   "difficulty": 5,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 200,
+   "mapY": 300,
+   "width": 10,
+   "height": 10,
+   "grid": [
+    "AA.BB...CC",
+    ".ADBEEFGC.",
+    "HHDIIEFGGJ",
+    "HKDILMFNJJ",
+    "KKOOLMMNNP",
+    "QQQOLRRSSP",
+    ".TUVVRWSXP",
+    "TTUUVYWWX.",
+    ".ZZaYYbbXc",
+    ".Zaa..b.cc"
+   ],
+   "walls": [
+    "0,3|0,4",
+    "1,9|2,9",
+    "2,5|3,5",
+    "2,6|3,6",
+    "3,6|3,7",
+    "3,7|4,7",
+    "3,8|4,8",
+    "4,0|4,1",
+    "4,2|4,3",
+    "5,1|6,1",
+    "5,2|5,3",
+    "5,2|6,2",
+    "5,3|6,3",
+    "5,4|5,5",
+    "6,4|6,5",
+    "6,5|6,6",
+    "6,7|6,8",
+    "7,4|7,5",
+    "7,6|7,7",
+    "7,7|7,8",
+    "8,2|9,2",
+    "8,4|8,5",
+    "8,4|9,4",
+    "8,5|8,6",
+    "8,5|9,5",
+    "8,6|9,6"
+   ],
+   "delta": [],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-walls"
+  },
+  {
+   "id": 22,
+   "name": "The Delta Thread",
+   "title": "The Delta thread",
+   "brief": "The two patches touching a Delta line must be different shapes.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 400,
+   "mapY": 300,
+   "width": 3,
+   "height": 2,
+   "grid": [
+    "AAB",
+    "AAB"
+   ],
+   "walls": [],
+   "delta": [
+    "1,0|2,0"
+   ],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "demo-authored"
+  },
+  {
+   "id": 23,
+   "name": "The Ohm Thread",
+   "title": "The Ohm thread",
+   "brief": "The two patches touching an Ohm line must be the same shape, even rotated or flipped.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 600,
+   "mapY": 300,
+   "width": 5,
+   "height": 2,
+   "grid": [
+    "AABCC",
+    "ABBCC"
+   ],
+   "walls": [],
+   "delta": [],
+   "ohm": [
+    "0,1|1,1"
+   ],
+   "sourceRow": 0,
+   "provenance": "demo-authored"
+  },
+  {
+   "id": 24,
+   "name": "Twin Hair Ribbons",
+   "title": "Wall + Delta",
+   "brief": "Two 3-cell shapes. A wall and a Delta line: the patches beside Delta must differ.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 800,
+   "mapY": 300,
+   "width": 4,
+   "height": 3,
+   "grid": [
+    "ABCC",
+    "ABDC",
+    "ABDD"
+   ],
+   "walls": [
+    "2,0|2,1"
+   ],
+   "delta": [
+    "1,1|2,1"
+   ],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 25,
+   "name": "Baby's Bib",
+   "title": "Wall + Ohm",
+   "brief": "Straight and bent 3-cell patterns. Ohm asks for two matching patches.",
+   "difficulty": 1,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 1000,
+   "mapY": 300,
+   "width": 6,
+   "height": 3,
+   "grid": [
+    "ABBBCC",
+    "AADDDC",
+    "EEEFFF"
+   ],
+   "walls": [
+    "3,0|4,0"
+   ],
+   "delta": [],
+   "ohm": [
+    "2,2|3,2",
+    "3,0|3,1"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 26,
+   "name": "Checkered Napkin",
+   "title": "Delta + Ohm together",
+   "brief": "No walls: one Delta and one Ohm line decide everything.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 200,
+   "mapY": 500,
+   "width": 5,
+   "height": 4,
+   "grid": [
+    "AAABB",
+    "CADBE",
+    "CCDBE",
+    "CDDEE"
+   ],
+   "walls": [],
+   "delta": [
+    "2,0|2,1"
+   ],
+   "ohm": [
+    "3,2|3,3"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 27,
+   "name": "Garden Apron",
+   "title": "Wall + Ohm, new shapes",
+   "brief": "L and square patterns; one wall and one Ohm line.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 400,
+   "mapY": 500,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "AA.BB",
+    "AACBD",
+    "CCCBD",
+    "EEFDD",
+    "EEFFF"
+   ],
+   "walls": [
+    "4,0|4,1"
+   ],
+   "delta": [],
+   "ohm": [
+    "2,2|2,3"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 28,
+   "name": "Patch Pocket Coat",
+   "title": "Three shapes, wall + Delta",
+   "brief": "L, T and S patterns. Delta keeps neighbours different.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 600,
+   "mapY": 500,
+   "width": 6,
+   "height": 5,
+   "grid": [
+    "AA.BBB",
+    "CAADBE",
+    "CCDDEE",
+    "CFFDEG",
+    "FF.GGG"
+   ],
+   "walls": [
+    "4,1|5,1"
+   ],
+   "delta": [
+    "4,1|4,2"
+   ],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 29,
+   "name": "Rainbow Bunting",
+   "title": "All three lines",
+   "brief": "First level with wall, Delta and Ohm at once, on small 3-cell pieces.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 800,
+   "mapY": 500,
+   "width": 6,
+   "height": 6,
+   "grid": [
+    "AABBBC",
+    "ADDECC",
+    "FFDEGG",
+    "FHHEIG",
+    "JHKKI.",
+    "JJ.KI."
+   ],
+   "walls": [
+    "1,4|2,4"
+   ],
+   "delta": [
+    "2,0|2,1"
+   ],
+   "ohm": [
+    "0,1|0,2",
+    "3,0|3,1"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 30,
+   "name": "Stage Curtain",
+   "title": "Delta + Ohm on pentominoes",
+   "brief": "Two 5-cell patterns; read the two special lines first.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 2,
+   "mapX": 1000,
+   "mapY": 500,
+   "width": 7,
+   "height": 5,
+   "grid": [
+    "AAAABBB",
+    "CCDABBE",
+    "CFDDDDE",
+    "CFFGGGE",
+    "CFFGGEE"
+   ],
+   "walls": [],
+   "delta": [
+    "0,4|1,4"
+   ],
+   "ohm": [
+    "0,0|0,1"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 31,
+   "name": "Tea Cosy",
+   "title": "Wall + Ohm, three shapes",
+   "brief": "Three 5-cell patterns. Ohm pairs must match.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 200,
+   "mapY": 300,
+   "width": 7,
+   "height": 6,
+   "grid": [
+    ".AA.BCC",
+    "DAABBEC",
+    "DDABBEC",
+    "DFFFFEC",
+    "DGGHFEE",
+    "GGGHHHH"
+   ],
+   "walls": [
+    "5,0|5,1"
+   ],
+   "delta": [],
+   "ohm": [
+    "6,4|6,5"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 32,
+   "name": "Lantern Festival Quilt",
+   "title": "Bonus: everything, 4-cell set",
+   "brief": "Four 4-cell patterns with many Delta and Ohm lines.",
+   "difficulty": 4,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 400,
+   "mapY": 300,
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "AABBC.DD",
+    "EABCCFDD",
+    "EABCGFFF",
+    "EEHHGIII",
+    ".HHGGJKI",
+    "LLMMJJK.",
+    "LLMMJ.KK"
+   ],
+   "walls": [
+    "0,0|0,1"
+   ],
+   "delta": [
+    "2,2|2,3",
+    "3,3|4,3",
+    "3,4|3,5",
+    "5,1|6,1"
+   ],
+   "ohm": [
+    "3,2|3,3",
+    "4,3|5,3",
+    "5,2|5,3"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 33,
+   "name": "Grand Tapestry",
+   "title": "Bonus: everything, 5-cell set",
+   "brief": "Four 5-cell patterns, ragged frame, all three lines.",
+   "difficulty": 5,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 600,
+   "mapY": 300,
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "AAABBCCD",
+    "AABBBCCD",
+    "EEEEFCDD",
+    "GHEFFFFD",
+    "GHHHHIII",
+    "GGJJJIIK",
+    "GJJ.KKKK"
+   ],
+   "walls": [
+    "6,5|7,5"
+   ],
+   "delta": [
+    "0,6|1,6",
+    "4,2|5,2",
+    "4,3|4,4",
+    "4,4|5,4",
+    "6,0|7,0"
+   ],
+   "ohm": [
+    "0,2|0,3",
+    "1,1|2,1"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 34,
+   "name": "Doll's Dress",
+   "title": "Warm-up with all lines",
+   "brief": "Small frame of 3-cell pieces using wall, Delta and Ohm.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 800,
+   "mapY": 300,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "AA.BB",
+    "ACCCB",
+    "DDDEF",
+    "GGHEF",
+    "GHHEF"
+   ],
+   "walls": [
+    "0,4|1,4"
+   ],
+   "delta": [
+    "2,4|3,4"
+   ],
+   "ohm": [
+    "2,2|3,2"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 35,
+   "name": "Sailor Collar",
+   "title": "Wall + Delta, L and T",
+   "brief": "Two 4-cell patterns. Plan around one wall and one Delta.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 1000,
+   "mapY": 300,
+   "width": 6,
+   "height": 5,
+   "grid": [
+    "ABBB.C",
+    "AAABCC",
+    "DDEEEC",
+    "DFFFEG",
+    "D.FGGG"
+   ],
+   "walls": [
+    "2,1|3,1"
+   ],
+   "delta": [
+    "4,1|4,2"
+   ],
+   "ohm": [],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 37,
+   "name": "Puppet Theatre",
+   "title": "All lines, pentominoes",
+   "brief": "Two 5-cell patterns with every kind of line.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 200,
+   "mapY": 500,
+   "width": 7,
+   "height": 6,
+   "grid": [
+    ".AAAABB",
+    "CCDDABB",
+    "CEDDDBF",
+    "CEGGHHF",
+    "CEGGHHF",
+    "EEG.HFF"
+   ],
+   "walls": [
+    "1,1|1,2"
+   ],
+   "delta": [
+    "4,1|4,2"
+   ],
+   "ohm": [
+    "4,2|5,2"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 38,
+   "name": "Bookshelf Runner",
+   "title": "Long frame with Ohm pairs",
+   "brief": "Two long 5-cell patterns; Ohm pairs and a wall.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 400,
+   "mapY": 500,
+   "width": 8,
+   "height": 5,
+   "grid": [
+    "ABCCCCDD",
+    "ABBBBCED",
+    "AAFEEEED",
+    "AGFFFFHD",
+    "GGGGHHHH"
+   ],
+   "walls": [
+    "1,0|2,0"
+   ],
+   "delta": [],
+   "ohm": [
+    "0,3|1,3",
+    "5,2|5,3"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 36,
+   "name": "Harvest Tablecloth",
+   "title": "Delta + Ohm puzzle",
+   "brief": "Three 4-cell patterns, two Delta and two Ohm lines, no walls.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 600,
+   "mapY": 500,
+   "width": 6,
+   "height": 6,
+   "grid": [
+    "ABBBCC",
+    "AABDDC",
+    "EADDFC",
+    "EGGGFF",
+    "EEHGFI",
+    "HHHIII"
+   ],
+   "walls": [],
+   "delta": [
+    "1,2|1,3",
+    "4,4|4,5"
+   ],
+   "ohm": [
+    "0,3|1,3",
+    "1,2|2,2"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 40,
+   "name": "Patchwork Kite",
+   "title": "All lines, tricky pentominoes",
+   "brief": "P, Y and N patterns with wall, Delta and Ohm.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 800,
+   "mapY": 500,
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "AABBBCCC",
+    "DAAABBCC",
+    "DDEEEFFF",
+    ".DGEEHFF",
+    "IDGHHHHJ",
+    "IIGGKKJJ",
+    "IIGKKKJJ"
+   ],
+   "walls": [
+    "5,3|6,3"
+   ],
+   "delta": [
+    "1,2|2,2",
+    "2,6|3,6"
+   ],
+   "ohm": [
+    "1,0|2,0",
+    "3,4|3,5"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 39,
+   "name": "Festival Banner",
+   "title": "All lines, three shapes",
+   "brief": "Three 4-cell patterns on a holed frame. Many Ohm pairs.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 3,
+   "mapX": 1000,
+   "mapY": 500,
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "ABBCCCD",
+    "AABBCDD",
+    "EAFFGGD",
+    "EEEFFGG",
+    ".HIIIJK",
+    "HHILJJK",
+    "HLLLJKK"
+   ],
+   "walls": [
+    "2,3|3,3"
+   ],
+   "delta": [
+    "4,1|4,2",
+    "6,3|6,4"
+   ],
+   "ohm": [
+    "1,1|2,1",
+    "2,3|2,4",
+    "3,4|3,5",
+    "5,3|5,4"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 41,
+   "name": "Wedding Quilt",
+   "title": "Mixed sizes, many lines",
+   "brief": "3- and 4-cell patterns mixed, six Delta and six Ohm lines.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 200,
+   "mapY": 300,
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "AABBC..D",
+    "AEBCCFFD",
+    "AEEEGFDD",
+    "HHIIGFJJ",
+    ".HIGGKJL",
+    "MNNOOKJL",
+    "MPNOQKRL",
+    "MPPQQ.RR"
+   ],
+   "walls": [
+    "6,1|7,1"
+   ],
+   "delta": [
+    "1,0|2,0",
+    "3,2|3,3",
+    "3,4|3,5",
+    "4,6|5,6",
+    "5,3|5,4",
+    "6,5|6,6"
+   ],
+   "ohm": [
+    "2,1|3,1",
+    "2,4|2,5",
+    "2,6|2,7",
+    "2,6|3,6",
+    "4,2|5,2",
+    "4,5|4,6"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 42,
+   "name": "Memory Quilt",
+   "title": "Bonus: five pentominoes",
+   "brief": "Five 5-cell patterns and many special lines.",
+   "difficulty": 4,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 400,
+   "mapY": 300,
+   "width": 9,
+   "height": 9,
+   "grid": [
+    ".AAA.BBBB",
+    "CACADEEEB",
+    "CCCDDDDEE",
+    ".FFFFGGGH",
+    "IJJFGGKKH",
+    "IIJJJKKKH",
+    "ILLLLMMHH",
+    "INNNLMMMO",
+    "...NNOOOO"
+   ],
+   "walls": [
+    "0,1|1,1"
+   ],
+   "delta": [
+    "0,4|1,4",
+    "0,7|1,7",
+    "2,6|2,7",
+    "4,5|5,5",
+    "4,7|5,7",
+    "6,2|6,3",
+    "7,3|8,3"
+   ],
+   "ohm": [
+    "4,2|4,3",
+    "4,4|4,5",
+    "7,2|7,3",
+    "8,6|8,7"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 43,
+   "name": "Granny's Masterpiece",
+   "title": "Bonus: the final quilt",
+   "brief": "Four 4-cell patterns on a large frame, every rule at once.",
+   "difficulty": 5,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 600,
+   "mapY": 300,
+   "width": 10,
+   "height": 9,
+   "grid": [
+    "AABCCCD.EE",
+    "AABCFDDGHE",
+    ".IBBFDGGHE",
+    "JIIFFKGHHL",
+    "JIMKKKNNNL",
+    "JJMOOONPLL",
+    "QQMMORRPP.",
+    "QQSTTTRPUU",
+    ".SSS.TR.UU"
+   ],
+   "walls": [
+    "5,7|6,7",
+    "5,8|6,8"
+   ],
+   "delta": [
+    "0,3|1,3",
+    "5,5|6,5",
+    "7,2|7,3",
+    "7,5|8,5"
+   ],
+   "ohm": [
+    "2,1|3,1",
+    "3,2|3,3",
+    "3,6|3,7",
+    "4,3|5,3",
+    "5,2|6,2",
+    "5,4|6,4",
+    "7,3|7,4",
+    "8,1|9,1",
+    "8,4|9,4"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-combo"
+  },
+  {
+   "id": 44,
+   "name": "Graduation Sash",
+   "title": "Finale warm-up, mixed sizes",
+   "brief": "3- and 4-cell patterns with wall, Delta and Ohm on a small frame.",
+   "difficulty": 2,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 800,
+   "mapY": 300,
+   "width": 6,
+   "height": 5,
+   "grid": [
+    "A.BBCC",
+    "AAABCD",
+    "EFFFCD",
+    "EFGGGD",
+    "EEGHHH"
+   ],
+   "walls": [
+    "2,0|2,1"
+   ],
+   "delta": [
+    "3,0|4,0"
+   ],
+   "ohm": [
+    "1,4|2,4",
+    "3,2|3,3",
+    "5,3|5,4"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 45,
+   "name": "Ballet Tutu",
+   "title": "Three 4-cell shapes, all lines",
+   "brief": "L, T and S patterns; two Delta and two Ohm lines.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 1000,
+   "mapY": 300,
+   "width": 6,
+   "height": 6,
+   "grid": [
+    "ABBBCC",
+    "AABDDC",
+    "EADDFC",
+    "EEEFFG",
+    "HIIIFG",
+    "HHHIGG"
+   ],
+   "walls": [
+    "0,4|1,4"
+   ],
+   "delta": [
+    "2,1|3,1",
+    "2,2|2,3"
+   ],
+   "ohm": [
+    "1,2|2,2",
+    "3,5|4,5"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 46,
+   "name": "Theatre Cape",
+   "title": "Three pentominoes, all lines",
+   "brief": "P, L and Y patterns; read the single Delta and Ohm first.",
+   "difficulty": 3,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 200,
+   "mapY": 500,
+   "width": 7,
+   "height": 6,
+   "grid": [
+    "AAAABBB",
+    "CCADDBB",
+    "CEDDDFF",
+    "CEGGHHF",
+    "CEGGHHF",
+    "EEG.H.F"
+   ],
+   "walls": [
+    "0,4|0,5"
+   ],
+   "delta": [
+    "5,2|5,3"
+   ],
+   "ohm": [
+    "2,2|2,3"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 47,
+   "name": "Lighthouse Flag",
+   "title": "Four 4-cell shapes, many lines",
+   "brief": "Large frame, four 4-cell patterns, four Delta and four Ohm lines.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 400,
+   "mapY": 500,
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "A.BBBCDD",
+    "AAABECDD",
+    "FGGGECCH",
+    "FGIEEJJH",
+    "FFIIJJHH",
+    "KKKILMM.",
+    ".KLLLMM."
+   ],
+   "walls": [
+    "1,6|2,6"
+   ],
+   "delta": [
+    "1,4|1,5",
+    "4,3|5,3",
+    "5,0|6,0",
+    "5,2|5,3"
+   ],
+   "ohm": [
+    "1,3|1,4",
+    "3,2|3,3",
+    "3,4|4,4",
+    "6,2|7,2"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 48,
+   "name": "Midnight Blanket",
+   "title": "Four pentominoes, many lines",
+   "brief": "P, L, N and Y patterns on a holed 8 x 8 frame.",
+   "difficulty": 4,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 600,
+   "mapY": 500,
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "ABBBBCDD",
+    "AAEEBCDD",
+    ".AEFFCD.",
+    ".AEFFCCG",
+    "HHEFGGGG",
+    "HHIIIIJJ",
+    "HKKKLIJJ",
+    "KK.LLLLJ"
+   ],
+   "walls": [
+    "6,7|7,7"
+   ],
+   "delta": [
+    "1,5|2,5",
+    "3,4|4,4",
+    "6,2|6,3"
+   ],
+   "ohm": [
+    "2,4|2,5",
+    "4,1|5,1",
+    "4,4|4,5"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 49,
+   "name": "Thousand Stitches",
+   "title": "Bonus: the line maze",
+   "brief": "Small 3- and 4-cell pieces under twenty special lines.",
+   "difficulty": 5,
+   "bonus": true,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 800,
+   "mapY": 500,
+   "width": 9,
+   "height": 9,
+   "grid": [
+    "AABBBCCC.",
+    "ADDDBEEEF",
+    "GHDIIIJFF",
+    "GHKKKLJJ.",
+    "GHHMKLNNN",
+    "OOOMPLLQ.",
+    "RRMMPSQQQ",
+    "RTTTPSSU.",
+    "RT.VVVUU."
+   ],
+   "walls": [
+    "1,0|2,0"
+   ],
+   "delta": [
+    "1,5|1,6",
+    "2,2|2,3",
+    "2,4|2,5",
+    "3,7|4,7",
+    "4,6|5,6",
+    "5,2|5,3",
+    "5,3|6,3",
+    "5,5|5,6",
+    "5,6|6,6",
+    "6,1|6,2",
+    "7,1|8,1",
+    "7,4|7,5"
+   ],
+   "ohm": [
+    "0,4|0,5",
+    "1,3|2,3",
+    "1,6|1,7",
+    "2,4|3,4",
+    "3,6|3,7",
+    "4,7|4,8",
+    "5,0|5,1",
+    "5,1|5,2"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  },
+  {
+   "id": 50,
+   "name": "The Shop's Last Quilt",
+   "title": "Final order: every skill",
+   "brief": "Five pentomino shapes, a big ragged frame and every rule in the game.",
+   "difficulty": 5,
+   "bonus": false,
+   "unlockAfter": 0,
+   "chapter": 4,
+   "mapX": 1000,
+   "mapY": 500,
+   "width": 10,
+   "height": 9,
+   "grid": [
+    "AABBBB.CCC",
+    "AABDDDDCEC",
+    "AFFFGGDEE.",
+    "FFHHHGGGEI",
+    "JJJJHHKKEI",
+    "JLMNNOKPPI",
+    ".LMMNOKPII",
+    "LLMNNOKPPQ",
+    ".LM.OOQQQQ"
+   ],
+   "walls": [
+    "8,0|8,1"
+   ],
+   "delta": [
+    "1,0|2,0",
+    "2,7|3,7",
+    "4,7|4,8",
+    "8,4|9,4",
+    "8,7|8,8"
+   ],
+   "ohm": [
+    "1,3|2,3",
+    "1,6|2,6",
+    "3,2|4,2",
+    "4,2|4,3",
+    "5,0|5,1",
+    "6,7|6,8"
+   ],
+   "sourceRow": 0,
+   "provenance": "editor-finale"
+  }
+ ]
+}

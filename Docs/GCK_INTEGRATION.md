@@ -1,5 +1,7 @@
 # Tích hợp thiết kế GCK
 
+**Trạng thái cập nhật:** tài liệu này mô tả lần tích hợp đầu. Core loop và nhân vật đã được thay đổi ngày 22/11; dùng `CORE_LOOP_UPDATE.md` và `CharacterPackageImport.json` làm thông tin hiện hành. Đặc biệt: package mới được nhập nguyên vẹn vào Assets/TiemVaCharacters và nhân vật xuất hiện cả ở xưởng.
+
 Nguồn: `C:\Users\Thu Huong\Pictures\gck`. Project chính vẫn là TiemVaKyUc, scene Main, Unity 2022.3.62f2. GameBootstrap khởi tạo GckGameApp thay cho giao diện procedural cũ. Core, dữ liệu level, SaveService và công cụ xếp level được giữ lại.
 
 ## Màn hình

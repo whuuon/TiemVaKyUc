@@ -1,0 +1,187 @@
+{
+  "number": 4,
+  "title": "M\u1ED9t chi\u1EC1u m\u01B0a",
+  "introduction": "Xoay v\u00E0 l\u1EADt t\u1EEBng m\u1EA3nh, t\u00ECm ch\u1ED7 v\u1EEBa v\u1EB7n \u0111\u1EC3 n\u1ED1i l\u1EA1i m\u1ED9t c\u00E2u chuy\u1EC7n c\u0169.",
+  "memory": "\u201CM\u1ED9t chi\u1EC1u m\u01B0a\u201D\n\nB\u00E0 b\u1EA3o: \u0111\u1ED3 v\u1EADt c\u0169 gi\u1EEF h\u1ED9 m\u00ECnh nh\u1EEFng ng\u00E0y kh\u00F4ng th\u1EC3 quay l\u1EA1i. T\u00F4i gi\u1EEF chi\u1EBFc kh\u0103n, nh\u01B0 gi\u1EEF m\u1ED9t c\u00E1i \u00F4m.",
+  "width": 4,
+  "height": 4,
+  "allowRotate": true,
+  "allowFlip": true,
+  "target": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 3
+    }
+  ],
+  "patches": [
+    {
+      "id": "A",
+      "color": {
+        "r": 0.73,
+        "g": 0.37,
+        "b": 0.32,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "color": {
+        "r": 0.81,
+        "g": 0.65,
+        "b": 0.33,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "color": {
+        "r": 0.4,
+        "g": 0.58,
+        "b": 0.56,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "color": {
+        "r": 0.53,
+        "g": 0.6,
+        "b": 0.36,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "seams": []
+}

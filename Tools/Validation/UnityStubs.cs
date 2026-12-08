@@ -17,3 +17,16 @@ namespace UnityEngine
         public bool Equals(Vector2Int b)=>x==b.x&&y==b.y;public override bool Equals(object o)=>o is Vector2Int b&&Equals(b);public override int GetHashCode()=>HashCode.Combine(x,y);public override string ToString()=>$"({x},{y})";
     }
 }
+
+namespace UnityEngine
+{
+ public static class Application { public static string persistentDataPath => System.IO.Path.GetTempPath(); }
+ public static class Debug { public static void LogWarning(object message) {} }
+ public static class Mathf { public static float Clamp01(float n)=>System.Math.Clamp(n,0f,1f); }
+ public static class JsonUtility
+ {
+  static readonly System.Text.Json.JsonSerializerOptions options=new System.Text.Json.JsonSerializerOptions { IncludeFields=true };
+  public static T FromJson<T>(string json)=>System.Text.Json.JsonSerializer.Deserialize<T>(json,options);
+  public static string ToJson(object o,bool pretty=false)=>System.Text.Json.JsonSerializer.Serialize(o,o.GetType(),options);
+ }
+}

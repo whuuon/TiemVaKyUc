@@ -1,0 +1,3 @@
+PASS: 21 font checks: static TrueType fonts, complete Vietnamese/non-ASCII UI glyph coverage, and measured title/action widths.
+C# runtime/Editor compile: passed with installed Unity 2022.3 assemblies.
+UI Play Mode checks are implemented in GckValidation.CheckSettingsAndBack; this report does not claim they have run.

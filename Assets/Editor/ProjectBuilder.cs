@@ -21,9 +21,10 @@ namespace MemoryShop.EditorTools
             Directory.CreateDirectory("Assets/Resources/Levels");Directory.CreateDirectory("Assets/Scenes");
             var levels=BuiltinLevels.Create();foreach(var l in levels){string path=$"Assets/Resources/Levels/Level_{l.number:00}.asset";if(!File.Exists(path))AssetDatabase.CreateAsset(l,path);else UnityEngine.Object.DestroyImmediate(l);}
             const string scenePath="Assets/Scenes/Main.unity";
-            if(!File.Exists(scenePath)) {var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);new GameObject("Game Bootstrap",typeof(GameBootstrap));EditorSceneManager.SaveScene(scene,scenePath);}
+            if(!File.Exists(scenePath)) {var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);new GameObject("Game Bootstrap",typeof(GameBootstrap));GameDisplay.EnsureCamera();EditorSceneManager.SaveScene(scene,scenePath);}
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(scenePath,true)};
-            PlayerSettings.companyName="Memory Shop Studio";PlayerSettings.productName="Tiem Va Ky Uc";PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
+            // Keep company/product identity: changing it would change the existing save directory.
+            PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
             PlayerSettings.fullScreenMode=FullScreenMode.Windowed;PlayerSettings.resizableWindow=true;PlayerSettings.runInBackground=false;
             PlayerSettings.colorSpace=ColorSpace.Gamma;PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone,ScriptingImplementation.Mono2x);
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();Debug.Log("MEMORYSHOP_PREPARED");
@@ -53,6 +54,14 @@ namespace MemoryShop.EditorTools
             Assert(PuzzleSolver.Solve(impossible).status==SolveStatus.Impossible,"fully divided grid impossible");UnityEngine.Object.DestroyImmediate(impossible);
             var temp=Path.Combine(Path.GetTempPath(),"MemoryShopValidation_"+Guid.NewGuid().ToString("N"));var storage=new SaveService(temp);Assert(storage.Complete(1),"save");var restored=new SaveService(temp);Assert(restored.IsUnlocked(2)&&restored.Data.completed.Contains(1),"restore progress");
             File.WriteAllText(Path.Combine(temp,"memory-shop-v1.json"),"broken");Assert(new SaveService(temp).IsUnlocked(1),"corrupt save safe fallback");
+            // Sound effects (2026-12-08): every cue is a recorded Cozy SFX clip, short, mono and decompressed for instant play.
+            foreach(var cue in new[]{"click","tick","pop","pick","place","stamp","flip","stitch","oops","back","snip","page","coin","sparkle","keepsake","complete","bell","story_arrive","story_sigh","story_yes"})
+            {
+                var clip=Resources.Load<AudioClip>("Audio/SFX/sfx_"+cue);Assert(clip!=null,"sfx clip "+cue);
+                Assert(clip.length>.03f&&clip.length<3f&&clip.channels==1,"sfx clip shape "+cue+" ("+clip.length+" s, "+clip.channels+" ch)");
+                var imp=(AudioImporter)AssetImporter.GetAtPath("Assets/Resources/Audio/SFX/sfx_"+cue+".ogg");Assert(imp.defaultSampleSettings.loadType==AudioClipLoadType.DecompressOnLoad&&imp.defaultSampleSettings.compressionFormat==AudioCompressionFormat.PCM&&imp.forceToMono&&imp.defaultSampleSettings.sampleRateOverride==32000,"sfx mobile import (decompress on load, PCM, mono, 32 kHz) "+cue);
+            }
+            Assert(Resources.Load<AudioClip>("Audio/music_main")!=null,"background music kept");
             File.WriteAllText("ValidationResults.txt",$"PASS — {assertions} assertions; {levels.Count} levels solved and replayed.\nUnity {Application.unityVersion}\n{DateTime.UtcNow:O}\n");Debug.Log($"MEMORYSHOP_VALIDATION_PASS {assertions}");
         }
         [MenuItem("Memory Shop/Build Windows")]

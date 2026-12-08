@@ -1,0 +1,1 @@
+PASS: 118 Unity Play Mode assertions. Candy hub, solve, result, next order, replay reward, pause/resume, Undo, persistent hint, purchase, equipment, and 21 screen routes. Test progress used an isolated directory; player save was not modified.

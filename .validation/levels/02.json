@@ -1,0 +1,155 @@
+{
+  "number": 2,
+  "title": "Chi\u1EBFc kh\u0103n c\u1EE7a b\u00E0",
+  "introduction": "Xoay v\u00E0 l\u1EADt t\u1EEBng m\u1EA3nh, t\u00ECm ch\u1ED7 v\u1EEBa v\u1EB7n \u0111\u1EC3 n\u1ED1i l\u1EA1i m\u1ED9t c\u00E2u chuy\u1EC7n c\u0169.",
+  "memory": "\u201CChi\u1EBFc kh\u0103n c\u1EE7a b\u00E0\u201D\n\nM\u00F9i n\u1EAFng v\u1EABn c\u00F2n tr\u00EAn t\u1EA5m v\u1EA3i. B\u1ED7ng nhi\u00EAn, c\u0103n nh\u00E0 xa x\u00F4i \u1EA5y l\u1EA1i g\u1EA7n th\u00EAm m\u1ED9t ch\u00FAt.",
+  "width": 4,
+  "height": 3,
+  "allowRotate": true,
+  "allowFlip": true,
+  "target": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 0
+    },
+    {
+      "x": 2,
+      "y": 0
+    },
+    {
+      "x": 3,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 1
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 2,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 2
+    }
+  ],
+  "patches": [
+    {
+      "id": "A",
+      "color": {
+        "r": 0.73,
+        "g": 0.37,
+        "b": 0.32,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "color": {
+        "r": 0.81,
+        "g": 0.65,
+        "b": 0.33,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "color": {
+        "r": 0.4,
+        "g": 0.58,
+        "b": 0.56,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "color": {
+        "r": 0.53,
+        "g": 0.6,
+        "b": 0.36,
+        "a": 1
+      },
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "seams": []
+}

@@ -35,6 +35,7 @@ namespace MemoryShop.Core
         public Placement At(Vector2Int cell) => placed.Values.FirstOrDefault(p => Cells(p).Contains(cell))?.Copy();
         public bool CanPlace(Placement p, out string reason)
         {
+            if(p==null){reason="Chưa chọn mảnh vải.";return false;}
             var patch = Level.patches.FirstOrDefault(x => x.id == p.patchId);
             if (patch == null) { reason = "Không tìm thấy mảnh vải."; return false; }
             if ((!Level.allowRotate && p.turns % 4 != 0) || (!Level.allowFlip && p.flipped)) { reason = "Màn này chưa cho phép thao tác đó."; return false; }
@@ -48,7 +49,7 @@ namespace MemoryShop.Core
         public bool TryPlace(Placement p, out string reason)
         {
             if (!CanPlace(p, out reason)) return false;
-            if (placed.TryGetValue(p.patchId, out var old) && Geometry.Key(Cells(old)) == Geometry.Key(Cells(p)) && old.origin == p.origin) return false;
+            if (placed.TryGetValue(p.patchId, out var old) && Geometry.Key(Cells(old)) == Geometry.Key(Cells(p)) && old.origin == p.origin) { reason="Mảnh vải đang ở vị trí này."; return false; }
             SaveUndo(); placed[p.patchId] = p.Copy(); Changed?.Invoke(); return true;
         }
         public bool Remove(string id) { if (!placed.ContainsKey(id)) return false; SaveUndo(); placed.Remove(id); Changed?.Invoke(); return true; }

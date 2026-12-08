@@ -1,0 +1,86 @@
+{
+  "package": "Tiem_Va_Characters_Full_Ready (1).unitypackage",
+  "sha256": "9e64a1427aad4d70dd6fef9868d367b098610e31b854c3460e40e36f2dcfba5d",
+  "assets": [
+    {
+      "path": "Assets/TiemVaCharacters/Prefabs/Seamstress.prefab",
+      "guid": "0c17a1aa7174e72438008f6a09dfefc1",
+      "sha256": "6577b94d9c0364c36b5a99222b576596ba83ac2dfeeb4d78c1151e0887a9a742"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Runtime/CharacterPuppet.cs",
+      "guid": "0e6c6539fe1f3644fabd345ae0b0849d",
+      "sha256": "e2f1de4e654f2e10216a946df429f330c583d9f6b394320a062f7c87fe8efca0"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Materials/PortraitBase.mat",
+      "guid": "1aa5163226866cb4282d0572b4ff007d",
+      "sha256": "99bfc02c216fc23f0b06aebebcef518afa9d5046cda8e03bc3cc343632acf3de"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Sprites/Merchant.png",
+      "guid": "400a222ec72bbdd418776e58e7fa5234",
+      "sha256": "ae472e801f14a97bd164f2cb7ea128058d66004aa1ddd2b877a1d129da369acc"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Prefabs",
+      "guid": "407c86c67029aae449dd0cdefa0f0dce",
+      "sha256": null
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Runtime/PortraitBlink.shader",
+      "guid": "669953f7e8b464a408d7bb8e79c9b217",
+      "sha256": "9d7d32ad4ab9253e9d3344a0c15884ad60f400bfb1024917bc243c4022d26fe7"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Sprites/Seamstress.png",
+      "guid": "7c5119f79b190c641978f191f363c0f4",
+      "sha256": "488b289ab7019866f5a95076d026379f8d85327a42d39eb998bb13f7844f5ac3"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Runtime/FullPreviewDirector.cs",
+      "guid": "7c839dade9e68f849b95131902fd99fa",
+      "sha256": "cfc61f6ce495c994a5c067656ea3f768b148afcfeac746f97f84517a31ad1d2d"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Materials",
+      "guid": "81aac4258ec4a494ca9e6e72b6ee6506",
+      "sha256": null
+    },
+    {
+      "path": "Assets/TiemVaCharacters/README_FULL.md",
+      "guid": "a2e262314e0fad54a8cf792abfe87e03",
+      "sha256": "550ffa66465d9da663f85669d0ac5ff891f7420974dbe3d43f9ef3d1d4631e24"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Scenes/FullCharacterPreview.unity",
+      "guid": "cd594fbd198d614459051761bf23948d",
+      "sha256": "ef4ec7cb9de8082cba5ed6330c9a4d19f014dc35080c9b7e1aba30bdebe0b6e1"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Sprites/Grandma.png",
+      "guid": "d9581f6c5fa88fd4bb20e0d77c5fc33a",
+      "sha256": "7a42d86be2d1cfff7300b3b92a94aa6eb119f6fb599a0185b4987bbe4b0823aa"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Sprites",
+      "guid": "dbf939277f80fb44287672cde3b25c25",
+      "sha256": null
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Prefabs/Merchant.prefab",
+      "guid": "e0ed18c8e4eea4844945bb94b8883203",
+      "sha256": "cdb76ba24a8e1957f7b104b54a2263567e5dc6558a2c5c22fc2e94108a41d8d7"
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Scenes",
+      "guid": "eb2aa12fd2ee68a4e839918a55141e14",
+      "sha256": null
+    },
+    {
+      "path": "Assets/TiemVaCharacters/Prefabs/Grandma.prefab",
+      "guid": "ee3c9d3f9a38ace42921ac6c72963358",
+      "sha256": "b5aaaa11e7d9c1ae2d880dd89c47730ec11ef2b91b880fb8a26c709e5a6c6510"
+    }
+  ]
+}

@@ -112,3 +112,20 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# --- Dear Threads project-specific ---
+# Firebase config (contains API keys) - keep out of the public repo
+/Assets/google-services.json
+/Assets/google-services.json.meta
+/Assets/StreamingAssets/google-services-desktop.json
+/Assets/StreamingAssets/google-services-desktop.json.meta
+/Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
+GoogleService-Info.plist
+*.keystore
+*.jks
+# Local backups, screenshots, scratch archives and logs
+/Backups/
+/Captures/
+/candy_*.zip
+/log_*.txt
+/Bao-cao-*.docx

@@ -1,57 +1,93 @@
-# Tiệm Vá Ký Ức — Unity project
+# Dear Threads
 
-**Cập nhật GCK:** Main hiện chạy `GckGameApp` với 21 screen và asset gốc trong `Pictures/gck`, cùng ba prefab nhân vật đã duyệt. Xem `Docs/GCK_INTEGRATION.md` để biết mapping, animation và ranh giới tính năng đã thực hiện. Các mô tả giao diện procedural phía dưới là nền tảng của bản trước, hiện không phải entry point.
+Game giải đố vá vải trên điện thoại, làm bằng Unity. Đây là đồ án cuối kỳ của Hương.
 
-Project gốc duy nhất: thư mục `TiemVaKyUc`. Mọi lần chỉnh sửa tiếp theo thực hiện tại đây. Bản ZIP chỉ là bản sao bàn giao.
+Người chơi vào vai **Mai**, cô thợ học việc trong tiệm may của **bà Lành**. Khách mang đến những món đồ vải cũ có kỷ niệm: tấm chăn picnic của bà cụ, chú gấu bông của bé Bin, tấm rèm của chú Tùng. Mai vá lại chúng bằng những miếng vá đúng hình, rồi mở ra câu chuyện phía sau mỗi món đồ.
 
-## Mở và chạy
+> Ngôn ngữ trong game: tiếng Anh.
 
-1. Unity Hub → Add project from disk → chọn thư mục này. Dùng **Unity 2022.3.62f2**.
-2. Mở `Assets/Scenes/Main.unity`, nhấn Play.
-3. Nếu cần tạo lại scene/dữ liệu mặc định: menu **Memory Shop → Prepare Project**. Lệnh chỉ tạo asset mặc định còn thiếu, không ghi đè level đã sửa.
-4. Menu **Memory Shop → Run Validation** để chạy kiểm tra bằng Unity.
-5. Menu **Memory Shop → Build Windows** để kiểm tra rồi build vào `Builds/Windows`.
+## Cách chơi
 
-Nếu Unity yêu cầu license, đăng nhập/kích hoạt Unity Personal bằng Unity Hub trước. Bản bàn giao chưa có EXE vì tiến trình Unity trên máy không kết nối được LicensingClient (exit 199).
+- Mỗi đơn hàng có một thẻ yêu cầu, ghi những **hình miếng vá** được phép dùng (không ghi số lượng).
+- Người chơi tô các ô trên khung thêu bằng chỉ màu. Cả 10 cuộn chỉ luôn dùng được.
+- Các ô liền nhau cùng màu tạo thành một miếng vá. Mọi miếng vá phải khớp một hình trên thẻ thì đơn mới hoàn thành.
+- Sau mỗi nét tô, chỉ tự đổi sang màu khác để các miếng vá dễ tách nhau.
+- Công cụ hỗ trợ: **Fill** (tô cả vùng), **Unpick** (gỡ chỉ), **Show Granny** (gợi ý), hoàn tác. Khi một miếng vá không thể thành hình hợp lệ, game nhắc nhẹ nhàng.
 
-## Có trong bản này
+Ngoài màn chơi còn có: bản đồ chăn ghép theo chương, đơn hằng ngày, xưởng của Mai, cửa hàng vải của ông Bảo, bộ chỉ màu, tủ đồ, thành tựu, túi đồ, album kỷ niệm, thư từ khách hàng, hồ sơ và cài đặt (âm lượng, rung, giảm chuyển động).
 
-- Home, sổ đơn, khóa/mở level tuần tự, sổ ký ức, tùy chỉnh, hướng dẫn, nhận đơn, màn chơi, nghỉ, hoàn thành và mở ký ức.
-- 15 level có lời giải, trong đó level 11–15 có vách ngăn. Có khung khuyết, mảnh bất đối xứng, xoay, lật. Một số màn sau tái sử dụng bố cục để tập trung vào vách ngăn; đây là nội dung mẫu cần playtest độ khó.
-- Kéo thả hoặc chọn mảnh rồi bấm lưới. Preview hợp lệ/không hợp lệ, chuyển chỗ mảnh, đưa mảnh về khay, Undo, Restart, Zoom và Hint bằng solver.
-- Màu gỗ nâu / rêu / vàng đồng, họa tiết chỉ khâu và vải dựng bằng uGUI; chữ tiếng Việt bằng Liberation Sans (kèm giấy phép OFL).
-- Âm thao tác tổng hợp ngắn, âm báo hoàn tất, phản hồi nút và chuyển cảnh nhẹ; tùy chọn giảm chuyển động, âm lượng.
-- Lưu tiến trình và tùy chỉnh JSON có bản dự phòng. Không giới hạn thời gian, không lives, không phạt đặt sai.
-- Level Workbench: vẽ khung, tô bố cục lời giải, thêm vách ngăn, tạo mảnh, kiểm tra dữ liệu/lời giải, nhập/xuất JSON.
-- Analytics gateway và cầu nối Firebase có điều kiện biên dịch; mặc định tắt thống kê, không cần mạng để chơi.
+## Ảnh chụp
 
-## Điều khiển
-
-| Thao tác | Cách dùng |
+| | |
 |---|---|
-| Chọn mảnh | Bấm mảnh trong khay |
-| Đặt | Bấm ô đích hoặc kéo thả vào lưới |
-| Điểm đặt | Ô dưới con trỏ là góc dưới trái của bounding box sau xoay/lật |
-| Xoay | R: 90° theo chiều kim đồng hồ |
-| Lật | F: lật ngang hình đang thấy |
-| Chuyển chỗ | Bấm/kéo mảnh đã đặt rồi đặt sang vị trí khác |
-| Đưa về khay | Chuột phải lên mảnh trên lưới |
-| Hoàn tác | Z hoặc nút Hoàn tác |
-| Bỏ chọn / nghỉ | Esc |
-| Phóng/thu | Nút + / − cạnh khung |
+| ![Xưởng của Mai](Docs/screenshots/04_workshop.png) | ![Bản đồ chăn ghép](Docs/screenshots/12_quilt_map.png) |
+| ![Thẻ đơn hàng](Docs/screenshots/01_order.png) | ![Màn vá trên khung thêu](Docs/screenshots/02_puzzle.png) |
 
-Gợi ý chỉ hiển thị một vị trí hợp lệ, không tự giải thay người chơi. Nếu bố cục hiện tại vô nghiệm, game đề nghị hoàn tác. Hết ngân sách solver được báo riêng, không kết luận vô nghiệm.
+## Công nghệ
 
-## Tự xếp level
+- **Unity 2022.3.62f2**, giao diện uGUI dựng hoàn toàn bằng code (không dùng prefab), khung thiết kế 1600×900, tỉ lệ 16:9.
+- Phong cách hình ảnh "Candy Quilt": sprite 9-slice, font Baloo 2 và Nunito (giấy phép OFL).
+- Hiệu ứng "game feel": nút nảy kiểu thạch, đồng xu bay về ví, tia sáng khi hoàn thành miếng vá, âm thanh theo thang ngũ cung. Tất cả tắt được bằng chế độ Gentle motion.
+- Âm thanh: gói Cozy SFX (miễn phí); nếu thiếu file, game tự tổng hợp âm thanh dự phòng.
+- Rung trên Android/iOS; lưu tiến trình bằng JSON trên máy.
+- Firebase Analytics (Android) để ghi lại hành vi chơi.
 
-Mở **Memory Shop → Level Workbench**. Xem `Docs/LEVEL_DESIGN.md`. Asset trong `Assets/Resources/Levels` là dữ liệu thật mà game nạp. Không sửa `BuiltinLevels.cs` khi xếp level thường ngày.
+## Mở dự án
 
-## Cấu trúc phục vụ báo cáo
+1. Cài [Git LFS](https://git-lfs.com) rồi clone repo (ảnh, âm thanh và plugin lớn nằm trên LFS):
+   ```
+   git lfs install
+   git clone https://github.com/whuuon/TiemVaKyUc.git
+   ```
+2. Unity Hub → **Add project from disk** → chọn thư mục vừa clone. Dùng Unity **2022.3.62f2**.
+3. Mở `Assets/Scenes/Main.unity` và bấm **Play**.
 
-`Data` chứa định nghĩa ScriptableObject. `Core` chứa luật lưới và solver. `Presentation` chứa điều khiển phiên chơi, uGUI và game feel. `Services` chứa lưu trữ và analytics. `Editor` chứa công cụ authoring/build/validation. Xem `Docs/ARCHITECTURE.md` và `Docs/METHOD_SPEC.md` để có danh sách class/phương thức.
+### Firebase
 
-## Phạm vi cần hoàn thiện tiếp
+Các file cấu hình Firebase (`google-services.json` và các file sinh ra từ nó) **không có trong repo** vì chứa khóa API. Game vẫn chạy bình thường khi thiếu chúng, sự kiện analytics chỉ in ra Console. Muốn build Android có Firebase, đặt file `google-services.json` của bạn vào `Assets/` và làm theo [Docs/HUONG_DAN_FIREBASE.md](Docs/HUONG_DAN_FIREBASE.md).
 
-Đã tìm thấy demo cũ `Memory-Repair-Shop-source.zip` nhưng không tải được vì DNS; chưa đối chiếu hay chuyển mã nguồn/art từ demo. Ba nhân vật đã làm ở lần trước cũng chưa nhập vào project này. UI hiện là giao diện procedural, chưa phải toàn bộ 21 screen/art đã duyệt. Delta/Ohm chưa triển khai vì chưa có luật rõ ràng. Cốt truyện trong các level là nội dung mẫu. Chưa có store, IAP, ads, cloud save hay Remote Config. Firebase chưa được kết nối tài khoản thật.
+## Cấu trúc mã nguồn
 
-Kiểm tra đã thực hiện: biên dịch C# với assembly thật của Unity 2022.3; 397 kiểm tra domain trên .NET bằng value-type stubs. **Chưa chạy Unity Play Mode, chưa kiểm tra giao diện thực tế, chưa build Windows/mobile** vì LicensingClient không kết nối. Không coi các kiểm tra này là bằng chứng game đã hoàn thiện phát hành.
+```
+Assets/Scripts/
+├── Core/          Luật lưới và mô hình tô màu (DemoSession, BoardModel, PuzzleSolver)
+├── Data/          Dữ liệu màn chơi và cốt truyện (DemoLevels, StoryBook)
+├── Presentation/  Toàn bộ giao diện và cảm giác chơi
+│   ├── GckGameApp.*.cs   Điều hướng và các màn hình (hub, đơn hàng, cửa hàng, album...)
+│   ├── PuzzleView*.cs    Màn vá trên khung thêu
+│   ├── Juice.cs, Tween.cs, FeelService.cs   Hiệu ứng, chuyển động, âm thanh, rung
+│   └── CandyDraw.cs, SkewEffect.cs ...      Công cụ vẽ giao diện
+└── Services/      Lưu trữ (SaveService), cửa hàng/nhiệm vụ/thành tựu (Meta), Analytics
+Assets/Resources/
+├── Gck/Candy/     Toàn bộ art: UI kit, icon, họa tiết vải, nhân vật, nền, album
+├── Audio/         Nhạc nền và hiệu ứng âm thanh
+└── LevelData/     levels.json: dữ liệu các đơn hàng
+Assets/Editor/     Công cụ trong Editor: kiểm tra, chụp màn hình, build, Level Workbench
+Docs/              Tài liệu thiết kế, kiến trúc, âm thanh, Firebase
+Tools/             Script Python tạo art và trình sửa level (HTML)
+ArtPack/           Art gốc trước khi đưa vào Unity
+```
+
+## Kiểm tra và công cụ
+
+Trong Unity có menu **Memory Shop**:
+
+| Lệnh | Tác dụng |
+|---|---|
+| Run Validation | Kiểm tra dữ liệu và giao diện, phải in `MEMORYSHOP_VALIDATION_PASS` |
+| Test Playable Core Loop | Chơi thử tự động cả vòng: nhận đơn → vá → kết quả → đơn kế |
+| Capture All Screens (Play Mode) | Chụp mọi màn hình vào `Captures/` |
+| Level Workbench / Level Editor (HTML) | Thiết kế và thử màn chơi |
+| Build Windows | Build bản Windows vào `Builds/Windows` |
+| Reset Save | Xóa dữ liệu lưu để chơi lại từ đầu |
+
+Chạy không cần mở giao diện Unity:
+
+```
+Unity.exe -batchmode -projectPath . -executeMethod MemoryShop.EditorTools.ProjectBuilder.ValidateAll -quit
+Unity.exe -batchmode -projectPath . -executeMethod MemoryShop.EditorTools.GckBatchCapture.Run
+```
+
+## Tác giả
+
+Hương. Đồ án cuối kỳ, 2026.

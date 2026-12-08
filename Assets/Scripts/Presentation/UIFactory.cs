@@ -9,18 +9,19 @@ namespace MemoryShop.Presentation
         public static readonly Color Ink = new Color(.23f,.19f,.15f), Cream = new Color(.96f,.92f,.83f), Moss = new Color(.23f,.34f,.28f), Gold = new Color(.81f,.63f,.31f), Wood = new Color(.28f,.19f,.14f);
         private static Sprite rounded;
         public static Font Font;
+        public static Font HeadingFont;
         public static Sprite Rounded
         {
             get
             {
                 if (rounded != null) return rounded;
-                const int n = 64; var texture = new Texture2D(n,n,TextureFormat.RGBA32,false); texture.filterMode = FilterMode.Bilinear;
+                const int n = 64; var texture = new Texture2D(n,n,TextureFormat.RGBA32,false); texture.filterMode = FilterMode.Bilinear; // no mipmaps: Android emulators/GPUs showed blotchy rims texture.wrapMode = TextureWrapMode.Clamp; // mipmapped: small corners stay smooth
                 for (int y=0;y<n;y++) for(int x=0;x<n;x++)
                 {
                     float dx=Mathf.Max(14-x,0,x-49), dy=Mathf.Max(14-y,0,y-49);
                     texture.SetPixel(x,y,new Color(1,1,1,Mathf.Clamp01(14-Mathf.Sqrt(dx*dx+dy*dy))));
                 }
-                texture.Apply(); rounded=Sprite.Create(texture,new Rect(0,0,n,n),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(16,16,16,16)); return rounded;
+                texture.Apply(false); rounded=Sprite.Create(texture,new Rect(0,0,n,n),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(16,16,16,16)); return rounded;
             }
         }
         public static RectTransform Rect(Transform parent,string name,float x,float y,float w,float h)
@@ -35,8 +36,10 @@ namespace MemoryShop.Presentation
         }
         public static Text Label(Transform parent,string text,float x,float y,float w,float h,int size,Color color,TextAnchor align=TextAnchor.MiddleLeft)
         {
-            var rt=Rect(parent,"Text",x,y,w,h); var label=rt.gameObject.AddComponent<Text>(); label.font=Font; label.text=text; label.fontSize=size; label.color=color;
-            label.alignment=align; label.raycastTarget=false; label.horizontalOverflow=HorizontalWrapMode.Wrap; label.verticalOverflow=VerticalWrapMode.Truncate; return label;
+            var rt=Rect(parent,"Text",x,y,w,h); var label=rt.gameObject.AddComponent<Text>(); label.font=Font; label.text=text;
+            // Baloo 2 has a small x-height: small sizes get a nudge so captions stay readable on phones.
+            label.fontSize=size<22?size+2:size; label.color=color;
+            label.alignment=align; label.raycastTarget=false; label.horizontalOverflow=HorizontalWrapMode.Wrap; label.verticalOverflow=VerticalWrapMode.Overflow; return label;
         }
         public static Button Button(Transform parent,string text,float x,float y,float w,float h,Action action,FeelService feel,bool primary=false)
         {

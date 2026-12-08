@@ -1,0 +1,9 @@
+Workshop character integration verification
+
+PASS: All project runtime and Editor C# sources compile against installed Unity 2022.3.62f2 assemblies (Roslyn), with zero errors and zero warnings.
+PASS: No duplicate GUIDs in Assets.
+PASS: 76,383 sampled positions comparing table stencil triangle coverage against the independent polygon hit region, zero mismatches.
+
+Unity Play Mode assertions have been added to GckValidation.CheckWorkshop: clean plate resources, exactly three active package actors, no giant shop-covering panel, floor shadow, readable alpha textures, above/below-table pointer filtering, close/reopen menu, and reduced-motion conversation.
+
+Play Mode and shader rendering have NOT been verified in this automated session. Unity startup is waiting on Licensing Client IPC; workshop-unity.log records connection refusal. This is a limitation of this launch, not evidence that the user's Unity license is invalid.

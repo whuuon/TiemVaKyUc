@@ -1,0 +1,14 @@
+Tutorial robustness test · 2026-11-29 18:02
+checks: 461, failures: 3
+      Lesson 1: 7 steps
+      Lesson 2: 7 steps
+      Lesson 3: 7 steps
+      L3 step 7: step already passed by itself (done condition true)
+      right click on level 1 with Unpick locked: kept
+FAIL  L1 step 1 · Skip: Undo hidden/covered after Skip (active True, top hit: /Safe Layout/Design 1600 x 900/GCK Screen/Patching table)
+FAIL  coupon: coupon has no reachable close button (active True, top hit: /Safe Layout/Design 1600 x 900/GCK Screen/Workshop room) hits: /Safe Layout/Design 1600 x 900/GCK Screen/Workshop room d2 so0 mName: Memory Shop Canvas (UnityEngine.GameObject)
+eventCamera: 
+sortOrderPriority: 0
+renderOrderPriority: 0 at (580.50, 358.97) screen 640x480 cv Memory Shop Canvas:0:ScreenSpaceOverlay scr 8, modal idx 2 parent Design 1600 x 900, page idx 0 siblings GCK Screen,Welcome coupon(off),Welcome coupon
+FAIL  coupon close: coupon stayed open
+TUTORIAL_ROBUSTNESS_FAIL 3/461

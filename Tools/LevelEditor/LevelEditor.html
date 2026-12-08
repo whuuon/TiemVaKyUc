@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Threads Level Editor</title>
+<style>
+:root{
+  --bg:#F4F1FA; --panel:#FFFFFF; --ink:#2B2550; --muted:#7A7399; --line:#DDD6EE; --accent:#FF7A6B; --accent2:#2EC4B6;
+  --gold:#E0A100; --delta:#8E44AD; --ohm:#00897B; --bad:#D63031; --warn:#E17055; --ok:#00A381; --sel:#FFE9A8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.35 "Segoe UI",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:#B9B0D8;background:#FBFAFF}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.05)}
+button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],select,textarea{border:1.5px solid var(--line);border-radius:8px;padding:5px 7px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:52px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-weight:600;letter-spacing:.02em}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 10px 0 0;font-weight:700;letter-spacing:.02em}
+header button{background:#3D3570;border-color:#544A92;color:#fff}
+header button:hover{background:#4A4185}
+header .status{margin-left:auto;font-size:12.5px;opacity:.9}
+header .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7CE0B5;margin-right:6px;vertical-align:1px}
+header .dot.dirty{background:#FFC93C}
+.main{display:grid;grid-template-columns:270px 1fr 300px;min-height:0}
+aside,.right{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.right{border-right:0;border-left:1px solid var(--line);overflow:auto;padding:4px 14px 20px}
+.listhead{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list{overflow:auto;flex:1;padding:6px}
+.row{display:grid;grid-template-columns:22px 34px 1fr auto;gap:6px;align-items:center;padding:6px 6px 6px 4px;border-radius:9px;cursor:pointer;border:1.5px solid transparent;margin-bottom:3px;position:relative}
+.row:hover{background:#F7F5FC}
+.row.sel{background:var(--sel);border-color:#F2CF6B}
+.row .pos{font-size:11px;color:var(--muted);text-align:right}
+.row .idb{font-weight:700;text-align:center;border-radius:50%;width:30px;height:30px;line-height:27px;border:2px solid var(--ink);background:#fff;font-size:13px}
+.row .idb.bonus{border-radius:8px;border-style:dashed}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:11px;color:var(--muted)}
+.row .stripe{position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:3px}
+.row .err{color:var(--bad);font-weight:700}
+.row.dragover{border-top:3px solid var(--accent)}
+.chapsep{font-size:11px;font-weight:700;color:var(--muted);padding:8px 6px 3px;text-transform:uppercase;letter-spacing:.06em}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--line);background:var(--panel)}
+.tabs button{border-radius:9px 9px 0 0;border-bottom:0;padding:7px 16px}
+.tabs button.on{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:700}
+.view{flex:1;min-height:0;overflow:auto;padding:12px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toolbar .sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.toolbar input[type=number]{width:58px}
+.kbd{font-size:10.5px;opacity:.6;margin-left:3px}
+.boardwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+canvas{display:block;touch-action:none}
+#board{background:#fff;border-radius:14px;box-shadow:0 2px 0 var(--line)}
+.patches{min-width:170px;max-width:240px}
+.patches h3,.right h3{font-size:13px;margin:12px 0 6px;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:flex;align-items:center;gap:5px;padding:3px 7px 3px 3px;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;background:#fff;font-weight:600;font-size:12.5px}
+.chip.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--sel)}
+.chip i{display:block;width:18px;height:18px;border-radius:5px}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tray .shape{background:#FBFAFF;border:1px solid var(--line);border-radius:9px;padding:5px;text-align:center;font-size:11px;color:var(--muted)}
+.issues{margin:0;padding:0;list-style:none}
+.issues li{padding:5px 8px;border-radius:8px;margin-bottom:4px;font-size:12.5px}
+.issues li.e{background:#FDECEC;color:#9B1C1C}
+.issues li.w{background:#FFF4E5;color:#8A4B08}
+.issues li.ok{background:#E6F7F1;color:#0B6B50}
+.solve{margin-top:6px;font-size:12.5px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.mapwrap{position:relative}
+#map{border-radius:14px;max-width:100%}
+.chapnames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.help{font-size:12.5px;color:var(--muted);line-height:1.5}
+.help b{color:var(--ink)}
+.flex{display:flex;gap:8px;align-items:center}
+.flex>*{flex:1}
+input[type=checkbox]{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+@media (max-width:1100px){.main{grid-template-columns:220px 1fr 260px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Dear Threads · Level Editor</h1>
+  <button id="bOpen" title="Pick Assets/Resources/LevelData/levels.json once; Save then writes straight into the project">Open levels.json</button>
+  <button id="bSave" class="primary" title="Ctrl+S">Save</button>
+  <button id="bDownload" title="Save a copy as a download">Download copy</button>
+  <button id="bUndo" title="Ctrl+Z">Undo</button>
+  <button id="bRedo" title="Ctrl+Y">Redo</button>
+  <span class="status"><span class="dot" id="dot"></span><span id="status">Built-in copy (not linked to a file yet)</span></span>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</header>
+<div class="main">
+  <aside>
+    <div class="listhead">
+      <button id="bNew">+ New</button>
+      <button id="bDup">Duplicate</button>
+      <button id="bUp" title="Move up (Alt+↑)">↑</button>
+      <button id="bDown" title="Move down (Alt+↓)">↓</button>
+      <button id="bDel">Delete</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="hint" style="padding:8px 12px;border-top:1px solid var(--line)">Drag rows to reorder. The list order is the play order.</div>
+  </aside>
+  <section class="center">
+    <div class="tabs"><button id="tBoard" class="on">Board</button><button id="tMap">Quilt map</button><button id="tHelp">Help</button></div>
+    <div class="view" id="vBoard">
+      <div class="toolbar" id="tools">
+        <button data-tool="frame">Frame<span class="kbd">F</span></button>
+        <button data-tool="paint">Patch<span class="kbd">P</span></button>
+        <button data-tool="erase">Erase<span class="kbd">E</span></button>
+        <span class="sep"></span>
+        <button data-tool="wall">Wall<span class="kbd">W</span></button>
+        <button data-tool="delta">Delta Δ<span class="kbd">D</span></button>
+        <button data-tool="ohm">Ohm Ω<span class="kbd">O</span></button>
+        <span class="sep"></span>
+        W <input type="number" id="w" min="1" max="16"> H <input type="number" id="h" min="1" max="16">
+        <button id="bFill" title="Make every cell part of the frame">Full frame</button>
+        <button id="bTrim" title="Remove empty rows/columns at the edges">Trim</button>
+        <button id="bClearP" title="Remove all patches, keep the frame">Clear patches</button>
+      </div>
+      <div class="boardwrap">
+        <canvas id="board"></canvas>
+        <div class="patches">
+          <h3>Patches <button id="bNewP" style="padding:2px 8px;margin-left:6px" title="N">+ New patch</button></h3>
+          <div class="chips" id="chips"></div>
+          <h3>Tray (shapes the player gets)</h3>
+          <div class="tray" id="tray"></div>
+          <div class="hint">The tray is built from your patches. Same shape (even rotated or flipped) = one tray shape. Thread colours are free in the game; the colours here only tell patches apart.</div>
+        </div>
+      </div>
+    </div>
+    <div class="view" id="vMap" hidden>
+      <div class="chapnames" id="chapnames"></div>
+      <div class="mapwrap"><canvas id="map"></canvas></div>
+      <div class="hint">Same layout as the game: one quilt piece per chapter, 10 squares in snake order (list order inside the chapter). Click an order to select it; change its chapter on the right. Circle = main order, dashed square = bonus order. W / Δ / Ω = walls, Delta, Ohm lines.</div>
+    </div>
+    <div class="view" id="vHelp" hidden>
+      <div class="help" id="helpText"></div>
+    </div>
+  </section>
+  <div class="right" id="props"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DEFAULT_DATA = {"version":1,"chapterNames":["First Stitches","The Big Quilt","Odd Threads","Crossed Threads","Master Quilter","Grand Finale"],"levels":[{"id":1,"name":"Picnic Blanket","title":"Learn the core loop (fill the frame with the pattern)","brief":"Fill the frame with one square pattern.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":134,"mapY":306,"width":4,"height":4,"grid":[".AA.",".AA.","BBCC","BBCC"],"walls":[],"delta":[],"ohm":[],"sourceRow":2,"provenance":"excel-image"},{"id":2,"name":"Teddy's Ear","title":"Get used to Zoom, Undo and Restart","brief":"Use the 3-cell L pattern to cover the frame. Try zoom, undo and restart.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":181,"mapY":468,"width":4,"height":4,"grid":["..AA",".BBA","CCB.",".C.."],"walls":[],"delta":[],"ohm":[],"sourceRow":3,"provenance":"excel-image"},{"id":3,"name":"Window Curtain","title":"Trace a route along the given frame","brief":"Bigger area, few patterns: the trick is to follow the frame's edge.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":228,"mapY":320,"width":5,"height":5,"grid":["A.BB.","AAABC",".D.BC",".DECC","DDEEE"],"walls":[],"delta":[],"ohm":[],"sourceRow":4,"provenance":"excel-image"},{"id":4,"name":"Rainy-Day Tote","title":"Trace a route along the given frame","brief":"One more pattern to place than the previous order.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":275,"mapY":482,"width":5,"height":4,"grid":["AAABB","..C.B","..CCD","EEEDD"],"walls":[],"delta":[],"ohm":[],"sourceRow":5,"provenance":"excel-image"},{"id":5,"name":"Porch Hammock","title":"Trace a route along the given frame","brief":"Use the 2 x 3 rectangle six times. Rotate it to fit each part of the frame.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":323,"mapY":334,"width":7,"height":7,"grid":["AAABBCC","AAABBCC",".DDBBCC",".DDEEE.",".DDEEE.","..FFF..","..FFF.."],"walls":[],"delta":[],"ohm":[],"sourceRow":6,"provenance":"excel-image"},{"id":6,"name":"Letter Pouch","title":"A new difficulty step: get comfortable rotating patterns","brief":"Large area with a single pattern; the frame hints where to rotate.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":370,"mapY":466,"width":6,"height":6,"grid":["AAABBB","A.AB.B",".AABB.",".CC.DD","C.CD.D","CCCDDD"],"walls":[],"delta":[],"ohm":[],"sourceRow":7,"provenance":"excel-image"},{"id":7,"name":"Father's Jacket","title":"Follow the frame and rotate with confidence","brief":"Large area with a single pattern; the frame hints the direction.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":417,"mapY":318,"width":5,"height":7,"grid":["AA...","ABBBB","AABCB","ADCC.",".DDC.",".DCC.",".DD.."],"walls":[],"delta":[],"ohm":[],"sourceRow":8,"provenance":"excel-image"},{"id":8,"name":"Shopkeeper's Apron","title":"Follow the frame and rotate with confidence","brief":"Large area with a single pattern; the frame hints the direction.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":0,"mapX":464,"mapY":480,"width":5,"height":7,"grid":["AA...","AAABB","CCABB","CCBB.",".CCD.",".DDD.",".DD.."],"walls":[],"delta":[],"ohm":[],"sourceRow":9,"provenance":"excel-image"},{"id":9,"name":"Market Awning","title":"Predict pattern positions on a large frame","brief":"A larger area with one complex pattern.","difficulty":4,"bonus":true,"unlockAfter":0,"chapter":0,"mapX":618,"mapY":470,"width":11,"height":9,"grid":["....A.A....","...AAAAA.B.","...CACBBBBB",".DCCCCCBEB.","DDDDDCFEEE.",".DGDGFFFE..",".GGGGGFEE..","..G...FFE..","......F...."],"walls":[],"delta":[],"ohm":[],"sourceRow":10,"provenance":"excel-image"},{"id":10,"name":"Many-Pocket Toy Bag","title":"Use every skill learned so far","brief":"Large area, small pattern.","difficulty":5,"bonus":true,"unlockAfter":0,"chapter":0,"mapX":664,"mapY":632,"width":11,"height":11,"grid":["....A.BBBC.","...DAEEEFC.","GGGDAHHHFC.","IIIDJJJ.FKL","MNOOOPQQQKL","MNRS.PTTTKL","MNRSUP..VVV","W.RSU..XXX.","WYYYUZ.aaa.","Wbbb.Zccc..","..dddZeee.."],"walls":[],"delta":[],"ohm":[],"sourceRow":11,"provenance":"excel-image"},{"id":11,"name":"School Scarf","title":"Dividing wall","brief":"A patch must lie entirely on one side of the wall.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":709,"mapY":484,"width":4,"height":2,"grid":["AABB","AABB"],"walls":["1,0|2,0","1,1|2,1"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"demo-authored"},{"id":12,"name":"Kite Tail","title":"Walls with one easy shape","brief":"A small frame with the 3-cell L. Two short walls decide where each patch goes.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":755,"mapY":646,"width":4,"height":3,"grid":["AABB","ACDB","CCDD"],"walls":["0,1|0,2","3,1|3,2"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":13,"name":"Pencil Case","title":"Walls on a notched frame","brief":"Same L pattern on a frame with cut corners. Read the walls before placing.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":801,"mapY":498,"width":5,"height":4,"grid":["AABB.","ACBDD","CCEFD",".EEFF"],"walls":["0,1|0,2","4,2|4,3"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":14,"name":"Unfinished Canvas","title":"Walls around a hole","brief":"4-cell L patterns around a hole in the middle. The walls fence off the corners.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":847,"mapY":630,"width":5,"height":5,"grid":["AABBB","CABDD","CA.ED","CCFED","FFFEE"],"walls":["0,0|0,1","3,1|3,2"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":16,"name":"Winter Mittens","title":"Rotate around a wall","brief":"The 2 x 3 rectangle again. Two wall pieces tell which way each one lies.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":892,"mapY":482,"width":7,"height":7,"grid":["AAABB..","AAABBCC","DDDBBCC","DDDEECC","FFFEEGG","FFFEEGG",".....GG"],"walls":["3,2|3,3","4,2|4,3"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":15,"name":"Promise Scarf","title":"One wall, two shapes","brief":"Straight and bent 3-cell patterns on a ragged frame. A single wall splits the work.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":938,"mapY":644,"width":6,"height":5,"grid":[".AABB.","CCABDD",".CEFD.","GGEFFH","G.E.HH"],"walls":["4,2|4,3"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":17,"name":"Fair Banner","title":"A new shape, few walls","brief":"Large area with one 5-cell pattern. Only two walls, so plan the rows.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":1120,"mapY":320,"width":8,"height":5,"grid":["AAABCDDD","AABBCCDD","EEBBCCFF","EEGGHHFF","EGGGHHHF"],"walls":["2,0|3,0","6,4|7,4"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":18,"name":"New Year Quilt","title":"Two shapes behind a gate","brief":"Two 5-cell patterns. Three wall pieces form the gate you must work around.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":1172,"mapY":482,"width":7,"height":6,"grid":[".ABBBBC","AABCCCC","AADEEEE","FFDDDDE","FFGGHHH","FGGGHH."],"walls":["0,5|1,5","5,0|6,0","5,3|6,3"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":19,"name":"Old Wedding Dress","title":"Three shapes and broken walls","brief":"Three 4-cell patterns on a frame with gaps. Short walls break up the crossing.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":1,"mapX":1223,"mapY":334,"width":7,"height":7,"grid":["AA.BB.C","DAAEBCC","DDEEBC.","DFFEGGG","FFHHGI.","JHHIIIK","JJJ.KKK"],"walls":["0,4|0,5","1,4|1,5","5,3|5,4","5,5|6,5"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":20,"name":"The Shop's Quilt","title":"Plan a big walled frame","brief":"Large frame, four 5-cell patterns and a few hedges (walls).","difficulty":4,"bonus":true,"unlockAfter":0,"chapter":1,"mapX":1275,"mapY":496,"width":9,"height":8,"grid":["AABBC..DD","AABCCCCDD","AEBFFFFD.","EEBGFHHHH","EIGGJJJKH","EIGJJKKKK",".IGLLMMM.","II..LLLMM"],"walls":["0,2|0,3","3,0|4,0","6,4|7,4","6,7|7,7","7,4|8,4","8,4|8,5"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":21,"name":"The Long Fence","title":"Every skill plus many walls","brief":"Big ragged frame of small 3-cell patterns, fenced by many walls.","difficulty":5,"bonus":true,"unlockAfter":0,"chapter":2,"mapX":1327,"mapY":348,"width":10,"height":10,"grid":["AA.BB...CC",".ADBEEFGC.","HHDIIEFGGJ","HKDILMFNJJ","KKOOLMMNNP","QQQOLRRSSP",".TUVVRWSXP","TTUUVYWWX.",".ZZaYYbbXc",".Zaa..b.cc"],"walls":["0,3|0,4","1,9|2,9","2,5|3,5","2,6|3,6","3,6|3,7","3,7|4,7","3,8|4,8","4,0|4,1","4,2|4,3","5,1|6,1","5,2|5,3","5,2|6,2","5,3|6,3","5,4|5,5","6,4|6,5","6,5|6,6","6,7|6,8","7,4|7,5","7,6|7,7","7,7|7,8","8,2|9,2","8,4|8,5","8,4|9,4","8,5|8,6","8,5|9,5","8,6|9,6"],"delta":[],"ohm":[],"sourceRow":0,"provenance":"editor-walls"},{"id":22,"name":"The Delta Thread","title":"The Delta thread","brief":"The two patches touching a Delta line must be different shapes.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":2,"mapX":1378,"mapY":480,"width":3,"height":2,"grid":["AAB","AAB"],"walls":[],"delta":["1,0|2,0"],"ohm":[],"sourceRow":0,"provenance":"demo-authored"},{"id":23,"name":"The Ohm Thread","title":"The Ohm thread","brief":"The two patches touching an Ohm line must be the same shape, even rotated or flipped.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":2,"mapX":1430,"mapY":332,"width":5,"height":2,"grid":["AABCC","ABBCC"],"walls":[],"delta":[],"ohm":["0,1|1,1"],"sourceRow":0,"provenance":"demo-authored"},{"id":24,"name":"Twin Hair Ribbons","title":"Wall + Delta","brief":"Two 3-cell shapes. A wall and a Delta line: the patches beside Delta must differ.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":200,"mapY":300,"width":4,"height":3,"grid":["ABCC","ABDC","ABDD"],"walls":["2,0|2,1"],"delta":["1,1|2,1"],"ohm":[],"sourceRow":0,"provenance":"editor-combo"},{"id":25,"name":"Baby's Bib","title":"Wall + Ohm","brief":"Straight and bent 3-cell patterns. Ohm asks for two matching patches.","difficulty":1,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":400,"mapY":300,"width":6,"height":3,"grid":["ABBBCC","AADDDC","EEEFFF"],"walls":["3,0|4,0"],"delta":[],"ohm":["2,2|3,2","3,0|3,1"],"sourceRow":0,"provenance":"editor-combo"},{"id":26,"name":"Checkered Napkin","title":"Delta + Ohm together","brief":"No walls: one Delta and one Ohm line decide everything.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":600,"mapY":300,"width":5,"height":4,"grid":["AAABB","CADBE","CCDBE","CDDEE"],"walls":[],"delta":["2,0|2,1"],"ohm":["3,2|3,3"],"sourceRow":0,"provenance":"editor-combo"},{"id":27,"name":"Garden Apron","title":"Wall + Ohm, new shapes","brief":"L and square patterns; one wall and one Ohm line.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":800,"mapY":300,"width":5,"height":5,"grid":["AA.BB","AACBD","CCCBD","EEFDD","EEFFF"],"walls":["4,0|4,1"],"delta":[],"ohm":["2,2|2,3"],"sourceRow":0,"provenance":"editor-combo"},{"id":28,"name":"Patch Pocket Coat","title":"Three shapes, wall + Delta","brief":"L, T and S patterns. Delta keeps neighbours different.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":1000,"mapY":300,"width":6,"height":5,"grid":["AA.BBB","CAADBE","CCDDEE","CFFDEG","FF.GGG"],"walls":["4,1|5,1"],"delta":["4,1|4,2"],"ohm":[],"sourceRow":0,"provenance":"editor-combo"},{"id":29,"name":"Rainbow Bunting","title":"All three lines","brief":"First level with wall, Delta and Ohm at once, on small 3-cell pieces.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":200,"mapY":500,"width":6,"height":6,"grid":["AABBBC","ADDECC","FFDEGG","FHHEIG","JHKKI.","JJ.KI."],"walls":["1,4|2,4"],"delta":["2,0|2,1"],"ohm":["0,1|0,2","3,0|3,1"],"sourceRow":0,"provenance":"editor-combo"},{"id":30,"name":"Stage Curtain","title":"Delta + Ohm on pentominoes","brief":"Two 5-cell patterns; read the two special lines first.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":400,"mapY":500,"width":7,"height":5,"grid":["AAAABBB","CCDABBE","CFDDDDE","CFFGGGE","CFFGGEE"],"walls":[],"delta":["0,4|1,4"],"ohm":["0,0|0,1"],"sourceRow":0,"provenance":"editor-combo"},{"id":31,"name":"Tea Cosy","title":"Wall + Ohm, three shapes","brief":"Three 5-cell patterns. Ohm pairs must match.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":3,"mapX":600,"mapY":500,"width":7,"height":6,"grid":[".AA.BCC","DAABBEC","DDABBEC","DFFFFEC","DGGHFEE","GGGHHHH"],"walls":["5,0|5,1"],"delta":[],"ohm":["6,4|6,5"],"sourceRow":0,"provenance":"editor-combo"},{"id":32,"name":"Lantern Festival Quilt","title":"Bonus: everything, 4-cell set","brief":"Four 4-cell patterns with many Delta and Ohm lines.","difficulty":4,"bonus":true,"unlockAfter":0,"chapter":3,"mapX":800,"mapY":500,"width":8,"height":7,"grid":["AABBC.DD","EABCCFDD","EABCGFFF","EEHHGIII",".HHGGJKI","LLMMJJK.","LLMMJ.KK"],"walls":["0,0|0,1"],"delta":["2,2|2,3","3,3|4,3","3,4|3,5","5,1|6,1"],"ohm":["3,2|3,3","4,3|5,3","5,2|5,3"],"sourceRow":0,"provenance":"editor-combo"},{"id":33,"name":"Grand Tapestry","title":"Bonus: everything, 5-cell set","brief":"Four 5-cell patterns, ragged frame, all three lines.","difficulty":5,"bonus":true,"unlockAfter":0,"chapter":3,"mapX":1000,"mapY":500,"width":8,"height":7,"grid":["AAABBCCD","AABBBCCD","EEEEFCDD","GHEFFFFD","GHHHHIII","GGJJJIIK","GJJ.KKKK"],"walls":["6,5|7,5"],"delta":["0,6|1,6","4,2|5,2","4,3|4,4","4,4|5,4","6,0|7,0"],"ohm":["0,2|0,3","1,1|2,1"],"sourceRow":0,"provenance":"editor-combo"},{"id":34,"name":"Doll's Dress","title":"Warm-up with all lines","brief":"Small frame of 3-cell pieces using wall, Delta and Ohm.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":200,"mapY":300,"width":5,"height":5,"grid":["AA.BB","ACCCB","DDDEF","GGHEF","GHHEF"],"walls":["0,4|1,4"],"delta":["2,4|3,4"],"ohm":["2,2|3,2"],"sourceRow":0,"provenance":"editor-combo"},{"id":35,"name":"Sailor Collar","title":"Wall + Delta, L and T","brief":"Two 4-cell patterns. Plan around one wall and one Delta.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":400,"mapY":300,"width":6,"height":5,"grid":["ABBB.C","AAABCC","DDEEEC","DFFFEG","D.FGGG"],"walls":["2,1|3,1"],"delta":["4,1|4,2"],"ohm":[],"sourceRow":0,"provenance":"editor-combo"},{"id":37,"name":"Puppet Theatre","title":"All lines, pentominoes","brief":"Two 5-cell patterns with every kind of line.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":600,"mapY":300,"width":7,"height":6,"grid":[".AAAABB","CCDDABB","CEDDDBF","CEGGHHF","CEGGHHF","EEG.HFF"],"walls":["1,1|1,2"],"delta":["4,1|4,2"],"ohm":["4,2|5,2"],"sourceRow":0,"provenance":"editor-combo"},{"id":38,"name":"Bookshelf Runner","title":"Long frame with Ohm pairs","brief":"Two long 5-cell patterns; Ohm pairs and a wall.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":800,"mapY":300,"width":8,"height":5,"grid":["ABCCCCDD","ABBBBCED","AAFEEEED","AGFFFFHD","GGGGHHHH"],"walls":["1,0|2,0"],"delta":[],"ohm":["0,3|1,3","5,2|5,3"],"sourceRow":0,"provenance":"editor-combo"},{"id":36,"name":"Harvest Tablecloth","title":"Delta + Ohm puzzle","brief":"Three 4-cell patterns, two Delta and two Ohm lines, no walls.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":1000,"mapY":300,"width":6,"height":6,"grid":["ABBBCC","AABDDC","EADDFC","EGGGFF","EEHGFI","HHHIII"],"walls":[],"delta":["1,2|1,3","4,4|4,5"],"ohm":["0,3|1,3","1,2|2,2"],"sourceRow":0,"provenance":"editor-combo"},{"id":40,"name":"Patchwork Kite","title":"All lines, tricky pentominoes","brief":"P, Y and N patterns with wall, Delta and Ohm.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":200,"mapY":500,"width":8,"height":7,"grid":["AABBBCCC","DAAABBCC","DDEEEFFF",".DGEEHFF","IDGHHHHJ","IIGGKKJJ","IIGKKKJJ"],"walls":["5,3|6,3"],"delta":["1,2|2,2","2,6|3,6"],"ohm":["1,0|2,0","3,4|3,5"],"sourceRow":0,"provenance":"editor-combo"},{"id":39,"name":"Festival Banner","title":"All lines, three shapes","brief":"Three 4-cell patterns on a holed frame. Many Ohm pairs.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":400,"mapY":500,"width":7,"height":7,"grid":["ABBCCCD","AABBCDD","EAFFGGD","EEEFFGG",".HIIIJK","HHILJJK","HLLLJKK"],"walls":["2,3|3,3"],"delta":["4,1|4,2","6,3|6,4"],"ohm":["1,1|2,1","2,3|2,4","3,4|3,5","5,3|5,4"],"sourceRow":0,"provenance":"editor-combo"},{"id":41,"name":"Wedding Quilt","title":"Mixed sizes, many lines","brief":"3- and 4-cell patterns mixed, six Delta and six Ohm lines.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":4,"mapX":600,"mapY":500,"width":8,"height":8,"grid":["AABBC..D","AEBCCFFD","AEEEGFDD","HHIIGFJJ",".HIGGKJL","MNNOOKJL","MPNOQKRL","MPPQQ.RR"],"walls":["6,1|7,1"],"delta":["1,0|2,0","3,2|3,3","3,4|3,5","4,6|5,6","5,3|5,4","6,5|6,6"],"ohm":["2,1|3,1","2,4|2,5","2,6|2,7","2,6|3,6","4,2|5,2","4,5|4,6"],"sourceRow":0,"provenance":"editor-combo"},{"id":42,"name":"Memory Quilt","title":"Bonus: five pentominoes","brief":"Five 5-cell patterns and many special lines.","difficulty":4,"bonus":true,"unlockAfter":0,"chapter":4,"mapX":800,"mapY":500,"width":9,"height":9,"grid":[".AAA.BBBB","CACADEEEB","CCCDDDDEE",".FFFFGGGH","IJJFGGKKH","IIJJJKKKH","ILLLLMMHH","INNNLMMMO","...NNOOOO"],"walls":["0,1|1,1"],"delta":["0,4|1,4","0,7|1,7","2,6|2,7","4,5|5,5","4,7|5,7","6,2|6,3","7,3|8,3"],"ohm":["4,2|4,3","4,4|4,5","7,2|7,3","8,6|8,7"],"sourceRow":0,"provenance":"editor-combo"},{"id":43,"name":"Granny's Masterpiece","title":"Bonus: the final quilt","brief":"Four 4-cell patterns on a large frame, every rule at once.","difficulty":5,"bonus":true,"unlockAfter":0,"chapter":4,"mapX":1000,"mapY":500,"width":10,"height":9,"grid":["AABCCCD.EE","AABCFDDGHE",".IBBFDGGHE","JIIFFKGHHL","JIMKKKNNNL","JJMOOONPLL","QQMMORRPP.","QQSTTTRPUU",".SSS.TR.UU"],"walls":["5,7|6,7","5,8|6,8"],"delta":["0,3|1,3","5,5|6,5","7,2|7,3","7,5|8,5"],"ohm":["2,1|3,1","3,2|3,3","3,6|3,7","4,3|5,3","5,2|6,2","5,4|6,4","7,3|7,4","8,1|9,1","8,4|9,4"],"sourceRow":0,"provenance":"editor-combo"},{"id":44,"name":"Graduation Sash","title":"Finale warm-up, mixed sizes","brief":"3- and 4-cell patterns with wall, Delta and Ohm on a small frame.","difficulty":2,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":200,"mapY":300,"width":6,"height":5,"grid":["A.BBCC","AAABCD","EFFFCD","EFGGGD","EEGHHH"],"walls":["2,0|2,1"],"delta":["3,0|4,0"],"ohm":["1,4|2,4","3,2|3,3","5,3|5,4"],"sourceRow":0,"provenance":"editor-finale"},{"id":45,"name":"Ballet Tutu","title":"Three 4-cell shapes, all lines","brief":"L, T and S patterns; two Delta and two Ohm lines.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":400,"mapY":300,"width":6,"height":6,"grid":["ABBBCC","AABDDC","EADDFC","EEEFFG","HIIIFG","HHHIGG"],"walls":["0,4|1,4"],"delta":["2,1|3,1","2,2|2,3"],"ohm":["1,2|2,2","3,5|4,5"],"sourceRow":0,"provenance":"editor-finale"},{"id":46,"name":"Theatre Cape","title":"Three pentominoes, all lines","brief":"P, L and Y patterns; read the single Delta and Ohm first.","difficulty":3,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":600,"mapY":300,"width":7,"height":6,"grid":["AAAABBB","CCADDBB","CEDDDFF","CEGGHHF","CEGGHHF","EEG.H.F"],"walls":["0,4|0,5"],"delta":["5,2|5,3"],"ohm":["2,2|2,3"],"sourceRow":0,"provenance":"editor-finale"},{"id":47,"name":"Lighthouse Flag","title":"Four 4-cell shapes, many lines","brief":"Large frame, four 4-cell patterns, four Delta and four Ohm lines.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":800,"mapY":300,"width":8,"height":7,"grid":["A.BBBCDD","AAABECDD","FGGGECCH","FGIEEJJH","FFIIJJHH","KKKILMM.",".KLLLMM."],"walls":["1,6|2,6"],"delta":["1,4|1,5","4,3|5,3","5,0|6,0","5,2|5,3"],"ohm":["1,3|1,4","3,2|3,3","3,4|4,4","6,2|7,2"],"sourceRow":0,"provenance":"editor-finale"},{"id":48,"name":"Midnight Blanket","title":"Four pentominoes, many lines","brief":"P, L, N and Y patterns on a holed 8 x 8 frame.","difficulty":4,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":1000,"mapY":300,"width":8,"height":8,"grid":["ABBBBCDD","AAEEBCDD",".AEFFCD.",".AEFFCCG","HHEFGGGG","HHIIIIJJ","HKKKLIJJ","KK.LLLLJ"],"walls":["6,7|7,7"],"delta":["1,5|2,5","3,4|4,4","6,2|6,3"],"ohm":["2,4|2,5","4,1|5,1","4,4|4,5"],"sourceRow":0,"provenance":"editor-finale"},{"id":49,"name":"Thousand Stitches","title":"Bonus: the line maze","brief":"Small 3- and 4-cell pieces under twenty special lines.","difficulty":5,"bonus":true,"unlockAfter":0,"chapter":5,"mapX":200,"mapY":500,"width":9,"height":9,"grid":["AABBBCCC.","ADDDBEEEF","GHDIIIJFF","GHKKKLJJ.","GHHMKLNNN","OOOMPLLQ.","RRMMPSQQQ","RTTTPSSU.","RT.VVVUU."],"walls":["1,0|2,0"],"delta":["1,5|1,6","2,2|2,3","2,4|2,5","3,7|4,7","4,6|5,6","5,2|5,3","5,3|6,3","5,5|5,6","5,6|6,6","6,1|6,2","7,1|8,1","7,4|7,5"],"ohm":["0,4|0,5","1,3|2,3","1,6|1,7","2,4|3,4","3,6|3,7","4,7|4,8","5,0|5,1","5,1|5,2"],"sourceRow":0,"provenance":"editor-finale"},{"id":50,"name":"The Shop's Last Quilt","title":"Final order: every skill","brief":"Five pentomino shapes, a big ragged frame and every rule in the game.","difficulty":5,"bonus":false,"unlockAfter":0,"chapter":5,"mapX":400,"mapY":500,"width":10,"height":9,"grid":["AABBBB.CCC","AABDDDDCEC","AFFFGGDEE.","FFHHHGGGEI","JJJJHHKKEI","JLMNNOKPPI",".LMMNOKPII","LLMNNOKPPQ",".LM.OOQQQQ"],"walls":["8,0|8,1"],"delta":["1,0|2,0","2,7|3,7","4,7|4,8","8,4|9,4","8,7|8,8"],"ohm":["1,3|2,3","1,6|2,6","3,2|4,2","4,2|4,3","5,0|5,1","6,7|6,8"],"sourceRow":0,"provenance":"editor-finale"}]};
+const DIFF = ["Easy","Gentle","Medium","Tricky","Expert"];
+const DIFF_COL = ["#7BC67E","#5BC0EB","#FFC93C","#FF9F43","#E8484F"];
+const CHAP_TINT_BASE = ["#FF7A6B","#2EC4B6","#FFC93C","#8E7CF0","#5BC0EB","#F78FB3"];
+const CHAP_TINT = new Proxy([], {get:(t,k)=>CHAP_TINT_BASE[((+k)||0)%CHAP_TINT_BASE.length]});
+const MAP_PATCH = [[64,196,470,370],[548,360,460,370],[1050,210,450,370]];
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const PAL = ["#FF7A6B","#2EC4B6","#FFC93C","#8E7CF0","#5BC0EB","#F78FB3","#9BC53D","#FF9F43","#6C5CE7","#00B894","#E17055","#74B9FF","#FD79A8","#A3CB38","#C56CF0","#FFB8B8"];
+const STORE = "dearthreads.leveleditor.draft";
+const $ = id => document.getElementById(id);
+
+let data, sel = 0, tool = "paint", curLetter = "A", fileHandle = null, dirty = false, tab = "board";
+let undoStack = [], redoStack = [], solveCache = null, showSol = false;
+
+// ---------------------------------------------------------------- data helpers
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function normLevel(l){
+  const d = {id:1,name:"New order",title:"",brief:"",difficulty:1,bonus:false,unlockAfter:0,chapter:0,mapX:300,mapY:400,width:4,height:4,grid:[],walls:[],delta:[],ohm:[],sourceRow:0,provenance:"editor"};
+  l = Object.assign(d, l);
+  ["walls","delta","ohm"].forEach(k => l[k] = (l[k]||[]).slice());
+  const g = []; for (let y=0;y<l.height;y++){ let r = (l.grid[y]||""); r = r.padEnd(l.width,".").slice(0,l.width); g.push(r); }
+  l.grid = g; return l;
+}
+function loadData(d, source){
+  if (!d || !Array.isArray(d.levels)) throw new Error("This file has no \"levels\" list.");
+  data = {version:d.version||1, chapterNames:(d.chapterNames||[]).slice(), levels:d.levels.map(normLevel)};
+  const need=Math.max(3,...data.levels.map(l=>(l.chapter|0)+1));
+  while (data.chapterNames.length<need) data.chapterNames.push(["First Stitches","The Big Quilt","Odd Threads"][data.chapterNames.length]||("Chapter "+(data.chapterNames.length+1)));
+  sel = Math.min(sel, data.levels.length-1); if (sel<0) sel=0;
+  undoStack=[]; redoStack=[]; setDirty(false); pickLetter(); refresh();
+  if (source) setStatus(source);
+}
+const L = () => data.levels[sel];
+function cell(l,x,y){ return (y>=0&&y<l.height&&x>=0&&x<l.width) ? l.grid[y][x] : "."; }
+function setCell(l,x,y,ch){ const r=l.grid[y]; l.grid[y]=r.slice(0,x)+ch+r.slice(x+1); }
+function edgeKey(a,b){ const ka=a[0]+","+a[1], kb=b[0]+","+b[1]; return ka<kb? ka+"|"+kb : kb+"|"+ka; }
+function parseEdge(e){ return e.split("|").map(s=>s.split(",").map(Number)); }
+function letterColor(ch){ const i=LETTERS.indexOf(ch); if(i<0) return "#ccc"; if(i<PAL.length) return PAL[i]; return `hsl(${(i*137.5)%360} 65% 66%)`; }
+function lettersUsed(l){ const s=new Set(); l.grid.forEach(r=>{for(const c of r) if(c!=="."&&c!=="#") s.add(c);}); return [...s].sort((a,b)=>LETTERS.indexOf(a)-LETTERS.indexOf(b)); }
+function nextFreeLetter(l){ const u=new Set(lettersUsed(l)); for(const c of LETTERS) if(!u.has(c)) return c; return null; }
+function pickLetter(){ const l=L(); if(!l) return; const u=lettersUsed(l); if(!u.includes(curLetter)) curLetter = nextFreeLetter(l) || "A"; }
+
+// shapes
+function normalize(c){ const mx=Math.min(...c.map(p=>p[0])), my=Math.min(...c.map(p=>p[1])); return c.map(p=>[p[0]-mx,p[1]-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]); }
+const sig = c => normalize(c).map(p=>p.join(",")).join(";");
+function variants(c){ const out=[]; let a=normalize(c); for(let r=0;r<4;r++){ out.push(a); out.push(normalize(a.map(p=>[-p[0],p[1]]))); a=normalize(a.map(p=>[-p[1],p[0]])); } return out; }
+function canonical(c){ return variants(c).map(sig).sort()[0]; }
+function pieces(l){ const m={}; const order=[]; for(let y=0;y<l.height;y++) for(let x=0;x<l.width;x++){ const ch=l.grid[y][x]; if(ch==="."||ch==="#") continue; if(!m[ch]){m[ch]=[];order.push(ch);} m[ch].push([x,y]); } return order.map(ch=>({ch,cells:m[ch]})); }
+function frameCells(l){ const o=[]; for(let y=0;y<l.height;y++) for(let x=0;x<l.width;x++) if(l.grid[y][x]!==".") o.push([x,y]); return o; }
+function connected(cells){ if(!cells.length) return false; const s=new Set(cells.map(p=>p.join(","))); const seen=new Set([cells[0].join(",")]); const st=[cells[0]]; while(st.length){ const [x,y]=st.pop(); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const k=(x+dx)+","+(y+dy); if(s.has(k)&&!seen.has(k)){seen.add(k);st.push([x+dx,y+dy]);} } } return seen.size===cells.length; }
+function tray(l){ const seen=new Map(); for(const p of pieces(l)){ const k=canonical(p.cells); if(!seen.has(k)) seen.set(k,{cells:normalize(p.cells),count:0,ch:p.ch}); seen.get(k).count++; } return [...seen.values()]; }
+
+// ---------------------------------------------------------------- validation
+function check(l, idx){
+  const E=[], W=[];
+  const ids = data.levels.map(v=>v.id);
+  if (!(l.id>0)) E.push("ID must be a positive number.");
+  if (ids.filter(i=>i===l.id).length>1) E.push("ID "+l.id+" is used by another level.");
+  const frame = frameCells(l);
+  if (!frame.length) E.push("The frame is empty. Use the Frame tool.");
+  const unassigned = frame.filter(([x,y])=>l.grid[y][x]==="#").length;
+  if (unassigned) E.push(unassigned+" frame cell(s) have no patch yet (dashed cells).");
+  const ps = pieces(l);
+  for (const p of ps) if (!connected(p.cells)) E.push("Patch "+p.ch+" is split in two. A patch must be one connected piece.");
+  const owner = {}; ps.forEach((p,i)=>p.cells.forEach(c=>owner[c.join(",")]=i));
+  const canon = ps.map(p=>canonical(p.cells));
+  const edgeSeen = new Set();
+  for (const [kind,list] of [["wall",l.walls],["delta",l.delta],["ohm",l.ohm]]) for (const e of list){
+    const [a,b]=parseEdge(e);
+    if (Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])!==1 || cell(l,a[0],a[1])==="."||cell(l,b[0],b[1])===".") { E.push("A "+kind+" line is not between two frame cells ("+e+")."); continue; }
+    const k=edgeKey(a,b); if(edgeSeen.has(k)) W.push("Two lines on the same edge ("+e+")."); edgeSeen.add(k);
+    const ia=owner[a.join(",")], ib=owner[b.join(",")]; if (ia===undefined||ib===undefined) continue;
+    if (kind==="wall" && ia===ib) E.push("Patch "+ps[ia].ch+" crosses a wall.");
+    if (kind!=="wall" && ia===ib) E.push((kind==="delta"?"Delta":"Ohm")+" line sits inside patch "+ps[ia].ch+"; it must be between two patches.");
+    if (kind==="delta" && ia!==ib && canon[ia]===canon[ib]) E.push("Delta line: patches "+ps[ia].ch+" and "+ps[ib].ch+" have the same shape.");
+    if (kind==="ohm" && ia!==ib && canon[ia]!==canon[ib]) E.push("Ohm line: patches "+ps[ia].ch+" and "+ps[ib].ch+" have different shapes.");
+  }
+  if (frame.length>128) W.push("Frame has "+frame.length+" cells; the in-game hint solver stops at 128.");
+  if (!(l.name||"").trim()) W.push("The order has no name.");
+  if (l.bonus && l.unlockAfter){ const j=data.levels.findIndex(v=>v.id===l.unlockAfter); if(j<0) E.push("Unlock after: level "+l.unlockAfter+" does not exist."); else if(j>=idx) W.push("Unlock after: level "+l.unlockAfter+" comes later in the list."); }
+  if (idx>0 && data.levels[idx-1].chapter>l.chapter) W.push("This order is in an earlier chapter than the one above it; the map thread will jump back.");
+  return {E,W};
+}
+function globalIssues(){
+  const out=[]; for(let c=0;c<data.chapterNames.length;c++){ const n=data.levels.filter(l=>l.chapter===c).length; if(!n) out.push("Chapter "+(c+1)+" has no orders (the map needs at least one per chapter)."); if(n>10) out.push("Chapter "+(c+1)+" has "+n+" orders; the map page only shows 10 per chapter."); }
+  if (data.levels.length && data.levels[0].bonus) out.push("The first order in the list is a bonus order; it opens right away.");
+  return out;
+}
+
+// ---------------------------------------------------------------- solver (exact cover, MRV, counts up to 2)
+function solve(l, maxNodes=400000){
+  const frame=frameCells(l), idx=new Map(frame.map((c,i)=>[c.join(","),i])), n=frame.length;
+  const t=tray(l); if(!t.length) return {status:"no patches"};
+  const wallSet=new Set(l.walls.map(e=>{const[a,b]=parseEdge(e);return edgeKey(a,b);}));
+  const marks=[]; for(const [kind,list] of [["delta",l.delta],["ohm",l.ohm]]) for(const e of list){ const[a,b]=parseEdge(e); const ia=idx.get(a.join(",")), ib=idx.get(b.join(",")); if(ia!==undefined&&ib!==undefined) marks.push({a:ia,b:ib,kind}); }
+  const markAt=Array.from({length:n},()=>[]); marks.forEach(m=>{markAt[m.a].push(m);markAt[m.b].push(m);});
+  const cands=[], seen=new Set(), byCell=Array.from({length:n},()=>[]);
+  t.forEach((shape,si)=>{
+    const vs=new Map(); variants(shape.cells).forEach(v=>vs.set(sig(v),v));
+    for(const v of vs.values()) for(const [ax,ay] of frame){
+      const cs=v.map(p=>[p[0]-v[0][0]+ax,p[1]-v[0][1]+ay]); const ii=[];
+      let ok=true; for(const c of cs){ const i=idx.get(c.join(",")); if(i===undefined){ok=false;break;} ii.push(i); }
+      if(!ok) continue;
+      const inSet=new Set(ii);
+      for(const c of cs){ for(const [dx,dy] of [[1,0],[0,1]]){ const d=[c[0]+dx,c[1]+dy]; const j=idx.get(d.join(",")); if(j!==undefined&&inSet.has(j)&&wallSet.has(edgeKey(c,d))) ok=false; } }
+      if(!ok) continue;
+      for(const i of ii) for(const m of markAt[i]) if(inSet.has(m.a)&&inSet.has(m.b)) ok=false;
+      if(!ok) continue;
+      const key=ii.slice().sort((a,b)=>a-b).join(","); if(seen.has(key)) continue; seen.add(key);
+      const c={cells:ii,shape:si}; cands.push(c); ii.forEach(i=>byCell[i].push(c));
+    }
+  });
+  const owner=new Int32Array(n).fill(-1), shapeOf=[]; let nodes=0, count=0, first=null, limited=false; const stack=[];
+  function fits(c){ for(const i of c.cells) if(owner[i]>=0) return false;
+    for(const i of c.cells) for(const m of markAt[i]){ const o=m.a===i?m.b:m.a; if(owner[o]<0||c.cells.includes(o)) continue; const same=shapeOf[owner[o]]===c.shape; if(m.kind==="delta"&&same) return false; if(m.kind==="ohm"&&!same) return false; }
+    return true; }
+  function rec(){
+    if(++nodes>maxNodes){limited=true;return;}
+    let best=null,bestCell=-1;
+    for(let i=0;i<n;i++){ if(owner[i]>=0) continue; const opts=byCell[i].filter(fits); if(!opts.length) return; if(!best||opts.length<best.length){best=opts;bestCell=i;if(best.length===1)break;} }
+    if(bestCell<0){ count++; if(!first) first=stack.map(c=>c.cells.map(i=>frame[i])); return; }
+    for(const c of best){ const p=shapeOf.length; shapeOf.push(c.shape); c.cells.forEach(i=>owner[i]=p); stack.push(c);
+      rec(); stack.pop(); c.cells.forEach(i=>owner[i]=-1); shapeOf.pop(); if(count>=2||limited) return; }
+  }
+  rec();
+  return {status: count>=2?"many": count===1? (limited?"one+":"unique") : (limited?"limit":"none"), count, nodes, first};
+}
+
+// ---------------------------------------------------------------- history
+function snapshot(){ undoStack.push(JSON.stringify({data,sel})); if(undoStack.length>200) undoStack.shift(); redoStack=[]; }
+function edit(fn){ snapshot(); fn(); setDirty(true); solveCache=null; refresh(); }
+function undo(){ if(!undoStack.length) return; redoStack.push(JSON.stringify({data,sel})); const s=JSON.parse(undoStack.pop()); data=s.data; sel=s.sel; solveCache=null; setDirty(true); refresh(); }
+function redo(){ if(!redoStack.length) return; undoStack.push(JSON.stringify({data,sel})); const s=JSON.parse(redoStack.pop()); data=s.data; sel=s.sel; solveCache=null; setDirty(true); refresh(); }
+function setDirty(v){ dirty=v; $("dot").classList.toggle("dirty",v); if(v) try{ localStorage.setItem(STORE, JSON.stringify(data)); }catch(e){} }
+function setStatus(t){ $("status").textContent=t; }
+let toastT; function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2200); }
+
+// ---------------------------------------------------------------- level list
+let dragFrom=-1;
+function renderList(){
+  const box=$("list"); box.innerHTML="";
+  data.levels.forEach((l,i)=>{
+    if (i===0 || data.levels[i-1].chapter!==l.chapter){ const s=document.createElement("div"); s.className="chapsep"; s.textContent="Chapter "+(l.chapter+1)+" · "+data.chapterNames[l.chapter]; box.appendChild(s); }
+    const r=document.createElement("div"); r.className="row"+(i===sel?" sel":""); r.draggable=true;
+    const {E}=check(l,i);
+    r.innerHTML=`<span class="stripe" style="background:${CHAP_TINT[l.chapter]}"></span><span class="pos">${i+1}</span><span class="idb ${l.bonus?"bonus":""}" style="background:${DIFF_COL[l.difficulty-1]}33">${l.id}</span>
+      <div style="min-width:0"><div class="nm">${esc(l.name||"(no name)")}</div><div class="sub">${DIFF[l.difficulty-1]}${l.bonus?" · Bonus":""} · ${l.width}×${l.height}</div></div>
+      <span class="err" title="${E.length} problem(s)">${E.length?"!":""}</span>`;
+    r.onclick=()=>{ sel=i; pickLetter(); solveCache=null; showSol=false; refresh(); };
+    r.ondragstart=e=>{ dragFrom=i; e.dataTransfer.effectAllowed="move"; };
+    r.ondragover=e=>{ e.preventDefault(); r.classList.add("dragover"); };
+    r.ondragleave=()=>r.classList.remove("dragover");
+    r.ondrop=e=>{ e.preventDefault(); r.classList.remove("dragover"); if(dragFrom<0||dragFrom===i) return; const from=dragFrom; edit(()=>{ const [m]=data.levels.splice(from,1); const to= from<i? i-1 : i; data.levels.splice(to,0,m); if(from<i) {} sel=to; adoptChapter(to); }); dragFrom=-1; };
+    box.appendChild(r);
+  });
+}
+// a moved level takes the chapter of its neighbours when it lands inside another chapter's run
+function adoptChapter(i){ const l=data.levels[i], a=data.levels[i-1], b=data.levels[i+1]; if(a&&b&&a.chapter===b.chapter&&l.chapter!==a.chapter){ l.chapter=a.chapter; placeOnMap(i); } else if(a&&!b&&l.chapter<a.chapter){ l.chapter=a.chapter; placeOnMap(i);} else if(!a&&b&&l.chapter>b.chapter){ l.chapter=b.chapter; placeOnMap(i);} }
+function placeOnMap(i){ if(data.levels[i].chapter>=3){ const l=data.levels[i]; const k=data.levels.slice(0,i).filter(v=>v.chapter===l.chapter).length; l.mapX=200+(k%5)*200; l.mapY=300+Math.floor(k/5)*200; return; } const l=data.levels[i]; const prev=data.levels.slice(0,i).filter(v=>v.chapter===l.chapter&&v!==l).pop(); const [px,py,pw,ph]=MAP_PATCH[l.chapter];
+  if(prev){ l.mapX=Math.min(px+pw-50,prev.mapX+80); l.mapY=Math.max(py+60,Math.min(py+ph-50,prev.mapY+(i%2?-70:70))); } else { l.mapX=px+90; l.mapY=py+ph/2; } }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function moveSel(d){ const j=sel+d; if(j<0||j>=data.levels.length) return; edit(()=>{ const t=data.levels[sel]; data.levels[sel]=data.levels[j]; data.levels[j]=t; sel=j; adoptChapter(j); }); }
+function newLevel(dup){
+  edit(()=>{
+    const maxId=Math.max(0,...data.levels.map(l=>l.id));
+    let l;
+    if(dup){ l=clone(L()); l.name=(l.name||"Order")+" copy"; }
+    else { l=normLevel({width:4,height:4,grid:["####","####","####","####"],chapter:L()?L().chapter:0,difficulty:L()?L().difficulty:1}); }
+    l.id=maxId+1; l.provenance="editor"; l.sourceRow=0;
+    data.levels.splice(sel+1,0,l); sel=sel+1; if(!dup) placeOnMap(sel); else { l.mapX+=40; l.mapY+=40; } pickLetter();
+  });
+}
+function delLevel(){ if(data.levels.length<=1) return toast("Keep at least one level."); const l=L(); if(!confirm("Delete level "+l.id+" \""+l.name+"\"? (Undo can bring it back)")) return; edit(()=>{ data.levels.splice(sel,1); sel=Math.min(sel,data.levels.length-1); pickLetter(); }); }
+
+// ---------------------------------------------------------------- properties panel
+function renderProps(){
+  const l=L(), i=sel, p=$("props");
+  const {E,W}=check(l,i); const G=globalIssues();
+  const opts=data.levels.slice(0,i).map(v=>`<option value="${v.id}" ${l.unlockAfter===v.id?"selected":""}>${v.id} · ${esc(v.name)}</option>`).join("");
+  p.innerHTML=`
+    <h3>Order ${i+1} of ${data.levels.length}</h3>
+    <div class="flex"><div><label>ID (number on the map)</label><input type="number" id="pId" min="1" value="${l.id}"></div>
+    <div><label>Chapter</label><select id="pChap">${data.chapterNames.map((n,c)=>`<option value="${c}" ${l.chapter===c?"selected":""}>${c+1} · ${esc(n)}</option>`).join("")}</select></div></div>
+    <label>Name (shown in game)</label><input type="text" id="pName" value="${esc(l.name)}">
+    <label>Difficulty</label><select id="pDiff">${DIFF.map((d,k)=>`<option value="${k+1}" ${l.difficulty===k+1?"selected":""}>${k+1} · ${d}</option>`).join("")}</select>
+    <label><input type="checkbox" id="pBonus" ${l.bonus?"checked":""}>Bonus order (optional, dashed square)</label>
+    <div id="pUA" ${l.bonus?"":"hidden"}><label>Bonus opens after</label><select id="pUnlock"><option value="0">the main order above it</option>${opts}</select></div>
+    <label>Designer goal (instructor mode only)</label><input type="text" id="pTitle" value="${esc(l.title)}">
+    <label>Brief (instructor mode only)</label><textarea id="pBrief">${esc(l.brief)}</textarea>
+    <h3>Check</h3>
+    <ul class="issues">${E.map(e=>`<li class="e">${esc(e)}</li>`).join("")}${W.concat(G).map(e=>`<li class="w">${esc(e)}</li>`).join("")}${!E.length&&!W.length&&!G.length?'<li class="ok">No problems found.</li>':""}</ul>
+    <button id="bSolve">Can it be solved?</button> <button id="bShowSol" ${solveCache&&solveCache.first?"":"disabled"}>${showSol?"Hide":"Show"} found answer</button>
+    <div class="solve" id="solveOut">${solveText()}</div>
+    <div class="hint">The solver tries the tray shapes on the frame (rotate + flip, walls, Δ/Ω). "Unique" = only your answer works; "several" = the player may find other answers too.</div>
+    <h3>Test in Unity</h3>
+    <div class="hint">Save, switch to Unity, menu <b>Memory Shop › Test Level…</b>, press <b>Reload</b>, then <b>Play</b> next to level ${l.id}.</div>`;
+  const on=(id,ev,fn)=>$(id).addEventListener(ev,fn);
+  const field=(id,key,conv)=>on(id,"change",e=>{ const v=conv?conv(e.target):e.target.value; edit(()=>{ L()[key]=v; }); });
+  field("pId","id",t=>Math.max(1,parseInt(t.value)||1));
+  on("pChap","change",e=>edit(()=>{ L().chapter=+e.target.value; placeOnMap(sel); }));
+  field("pName","name"); field("pTitle","title"); field("pBrief","brief");
+  field("pDiff","difficulty",t=>+t.value); field("pBonus","bonus",t=>t.checked); field("pUnlock","unlockAfter",t=>+t.value);
+  on("bSolve","click",()=>{ $("solveOut").textContent="Solving…"; setTimeout(()=>{ solveCache=solve(L()); renderProps(); drawBoard(); },20); });
+  on("bShowSol","click",()=>{ showSol=!showSol; renderProps(); drawBoard(); });
+}
+function solveText(){
+  const s=solveCache; if(!s) return "";
+  const m={unique:"✔ Solvable, and the answer is unique.",many:"✔ Solvable, with several answers.","one+":"✔ Solvable (search stopped early, may have more answers).",none:"✘ No answer: these shapes cannot cover the frame with these lines.",limit:"? Too big to finish searching.","no patches":"Paint some patches first."};
+  return (m[s.status]||s.status)+(s.nodes?` <span style="color:var(--muted)">(${s.nodes.toLocaleString()} steps)</span>`:"");
+}
+
+// ---------------------------------------------------------------- board canvas
+const bc=$("board"), bx=bc.getContext("2d"); let CS=48, PAD=16, hover=null;
+function boardMetrics(){ const l=L(); const avail=Math.max(260, Math.min(window.innerWidth-270-300-260, window.innerHeight-170)); CS=Math.max(22,Math.min(60,Math.floor((avail-2*PAD)/Math.max(l.width,l.height)))); }
+function drawBoard(){
+  const l=L(); boardMetrics(); const W=l.width*CS+2*PAD, H=l.height*CS+2*PAD, dpr=window.devicePixelRatio||1;
+  bc.width=W*dpr; bc.height=H*dpr; bc.style.width=W+"px"; bc.style.height=H+"px"; bx.setTransform(dpr,0,0,dpr,0,0);
+  bx.clearRect(0,0,W,H);
+  for(let y=0;y<l.height;y++) for(let x=0;x<l.width;x++){
+    const ch=l.grid[y][x], X=PAD+x*CS, Y=PAD+y*CS;
+    if(ch==="."){ bx.fillStyle=(x+y)%2?"#F1EEF8":"#ECE8F5"; bx.fillRect(X,Y,CS,CS); continue; }
+    bx.fillStyle= ch==="#" ? "#FFF6E5" : letterColor(ch); bx.fillRect(X,Y,CS,CS);
+    if(ch==="#"){ bx.setLineDash([4,3]); bx.strokeStyle="#C9B98F"; bx.lineWidth=1.5; bx.strokeRect(X+3,Y+3,CS-6,CS-6); bx.setLineDash([]); }
+    else if(CS>=30){ bx.fillStyle="rgba(43,37,80,.55)"; bx.font=`600 ${Math.round(CS*.3)}px Segoe UI, sans-serif`; bx.textAlign="center"; bx.textBaseline="middle"; bx.fillText(ch,X+CS/2,Y+CS/2+1); }
+  }
+  // thin grid
+  bx.strokeStyle="rgba(43,37,80,.12)"; bx.lineWidth=1;
+  for(let x=0;x<=l.width;x++){ bx.beginPath(); bx.moveTo(PAD+x*CS+.5,PAD); bx.lineTo(PAD+x*CS+.5,PAD+l.height*CS); bx.stroke(); }
+  for(let y=0;y<=l.height;y++){ bx.beginPath(); bx.moveTo(PAD,PAD+y*CS+.5); bx.lineTo(PAD+l.width*CS,PAD+y*CS+.5); bx.stroke(); }
+  // patch and frame outlines
+  bx.strokeStyle="#2B2550"; bx.lineCap="round";
+  const seg=(x1,y1,x2,y2,w)=>{ bx.lineWidth=w; bx.beginPath(); bx.moveTo(PAD+x1*CS,PAD+y1*CS); bx.lineTo(PAD+x2*CS,PAD+y2*CS); bx.stroke(); };
+  for(let y=0;y<=l.height;y++) for(let x=0;x<=l.width;x++){
+    const a=cell(l,x,y);
+    if(x<l.width){ const b=cell(l,x,y-1); if(a!==b){ const frameEdge=(a===".")!==(b==="."); seg(x,y,x+1,y, frameEdge?3.5:2); } }
+    if(y<l.height){ const b=cell(l,x-1,y); if(a!==b){ const frameEdge=(a===".")!==(b==="."); seg(x,y,x,y+1, frameEdge?3.5:2); } }
+  }
+  // found answer overlay
+  if(showSol && solveCache && solveCache.first){
+    bx.setLineDash([6,4]); bx.strokeStyle="#000"; const own={}; solveCache.first.forEach((p,i)=>p.forEach(c=>own[c.join(",")]=i));
+    for(const k in own){ const [x,y]=k.split(",").map(Number); for(const [dx,dy] of [[1,0],[0,1]]){ const o=own[(x+dx)+","+(y+dy)]; if(o!==undefined&&o!==own[k]){ if(dx) seg(x+1,y,x+1,y+1,2.5); else seg(x,y+1,x+1,y+1,2.5);} } }
+    bx.setLineDash([]);
+  }
+  // special lines
+  const drawEdge=(e,kind)=>{ const [a,b]=parseEdge(e); let x1,y1,x2,y2; if(a[0]!==b[0]){ const x=Math.max(a[0],b[0]); x1=x;x2=x;y1=a[1];y2=a[1]+1; } else { const y=Math.max(a[1],b[1]); y1=y;y2=y;x1=a[0];x2=a[0]+1; }
+    const col=kind==="wall"?"#E0A100":kind==="delta"?"#8E44AD":"#00897B"; bx.strokeStyle=col; seg(x1,y1,x2,y2,6);
+    if(kind!=="wall"){ const cx=PAD+(x1+x2)/2*CS, cy=PAD+(y1+y2)/2*CS, r=Math.max(9,CS*.22); bx.fillStyle="#fff"; bx.beginPath(); bx.arc(cx,cy,r,0,7); bx.fill(); bx.lineWidth=2.5; bx.stroke(); bx.fillStyle=col; bx.font=`700 ${Math.round(r*1.3)}px Segoe UI, sans-serif`; bx.textAlign="center"; bx.textBaseline="middle"; bx.fillText(kind==="delta"?"Δ":"Ω",cx,cy+1); } };
+  l.walls.forEach(e=>drawEdge(e,"wall")); l.delta.forEach(e=>drawEdge(e,"delta")); l.ohm.forEach(e=>drawEdge(e,"ohm"));
+  // hover
+  if(hover){ bx.strokeStyle="rgba(255,122,107,.95)"; bx.lineWidth=3; if(hover.edge){ const [a,b]=hover.edge; if(a[0]!==b[0]) seg(Math.max(a[0],b[0]),a[1],Math.max(a[0],b[0]),a[1]+1,5); else seg(a[0],Math.max(a[1],b[1]),a[0]+1,Math.max(a[1],b[1]),5); } else if(hover.cell){ bx.strokeRect(PAD+hover.cell[0]*CS+1.5,PAD+hover.cell[1]*CS+1.5,CS-3,CS-3); } }
+}
+function hit(e){ const r=bc.getBoundingClientRect(); const px=(e.clientX-r.left-PAD)/CS, py=(e.clientY-r.top-PAD)/CS; const l=L(); const x=Math.floor(px), y=Math.floor(py);
+  const inside=x>=0&&y>=0&&x<l.width&&y<l.height;
+  if(["wall","delta","ohm"].includes(tool)){
+    const fx=px-x, fy=py-y; const d=[[fx,[x-1,y]],[1-fx,[x+1,y]],[fy,[x,y-1]],[1-fy,[x,y+1]]].sort((a,b)=>a[0]-b[0])[0];
+    if(!inside) return null; const nb=d[1]; if(cell(l,x,y)==="."||cell(l,nb[0],nb[1])===".") return null; return {edge:[[x,y],nb]};
+  }
+  return inside? {cell:[x,y]} : null; }
+let painting=null;
+bc.addEventListener("contextmenu",e=>e.preventDefault());
+bc.addEventListener("pointerdown",e=>{
+  const h=hit(e); if(!h) return; const l=L(); bc.setPointerCapture(e.pointerId);
+  if(h.edge){ toggleEdge(h.edge, e.button===2); return; }
+  const [x,y]=h.cell; const right=e.button===2; snapshot();
+  if(e.altKey && tool==="paint"){ const ch=l.grid[y][x]; if(ch!=="."&&ch!=="#"){ curLetter=ch; renderChips(); } undoStack.pop(); return; }
+  let mode;
+  if(tool==="frame") mode = right ? "unframe" : (l.grid[y][x]==="."?"frame":"unframe");
+  else if(tool==="erase"||right) mode="erase"; else mode="paint";
+  painting={mode}; applyPaint(x,y);
+});
+bc.addEventListener("pointermove",e=>{ const h=hit(e); const k=JSON.stringify(h); if(k!==JSON.stringify(hover)){ hover=h; if(painting&&h&&h.cell) applyPaint(h.cell[0],h.cell[1]); drawBoard(); } });
+bc.addEventListener("pointerup",()=>{ if(painting){ painting=null; setDirty(true); solveCache=null; refresh(); } });
+bc.addEventListener("pointerleave",()=>{ hover=null; drawBoard(); });
+function applyPaint(x,y){ const l=L(), ch=l.grid[y][x];
+  switch(painting.mode){
+    case "frame": if(ch===".") setCell(l,x,y,"#"); break;
+    case "unframe": if(ch!=="."){ setCell(l,x,y,"."); dropEdgesAt(l,x,y); } break;
+    case "erase": if(ch!==".") setCell(l,x,y,"#"); break;
+    case "paint": setCell(l,x,y,curLetter); break;
+  }
+  drawBoard(); }
+function dropEdgesAt(l,x,y){ const k=x+","+y; for(const key of ["walls","delta","ohm"]) l[key]=l[key].filter(e=>!e.split("|").includes(k)); }
+function toggleEdge([a,b], remove){ const k=edgeKey(a,b), key=tool==="wall"?"walls":tool;
+  edit(()=>{ const l=L(); const had=["walls","delta","ohm"].find(t=>l[t].some(e=>edgeKey(...parseEdge(e))===k));
+    for(const t of ["walls","delta","ohm"]) l[t]=l[t].filter(e=>edgeKey(...parseEdge(e))!==k);
+    if(!remove && had!==key) l[key].push(k); }); }
+
+function renderChips(){
+  const l=L(), box=$("chips"); box.innerHTML="";
+  const used=lettersUsed(l); const all=used.includes(curLetter)?used:used.concat([curLetter]);
+  const ps=pieces(l);
+  all.forEach(ch=>{ const p=ps.find(v=>v.ch===ch); const c=document.createElement("div"); c.className="chip"+(ch===curLetter?" sel":""); c.innerHTML=`<i style="background:${letterColor(ch)}"></i>${ch}<span style="color:var(--muted);font-weight:400">${p?p.cells.length:"new"}</span>`; c.title="Paint with patch "+ch; c.onclick=()=>{ curLetter=ch; setTool("paint"); renderChips(); }; box.appendChild(c); });
+  const tb=$("tray"); tb.innerHTML="";
+  tray(l).forEach(s=>{ const w=Math.max(...s.cells.map(p=>p[0]))+1, h=Math.max(...s.cells.map(p=>p[1]))+1, u=Math.min(14,Math.floor(56/Math.max(w,h)));
+    const cv=document.createElement("canvas"); const dpr=window.devicePixelRatio||1; cv.width=w*u*dpr; cv.height=h*u*dpr; cv.style.width=w*u+"px"; cv.style.height=h*u+"px"; const g=cv.getContext("2d"); g.scale(dpr,dpr);
+    g.fillStyle=letterColor(s.ch); g.strokeStyle="#2B2550"; g.lineWidth=1; s.cells.forEach(([x,y])=>{ g.fillRect(x*u,y*u,u,u); g.strokeRect(x*u+.5,y*u+.5,u-1,u-1); });
+    const d=document.createElement("div"); d.className="shape"; d.appendChild(cv); const t=document.createElement("div"); t.textContent=s.cells.length+" cells ×"+s.count; d.appendChild(t); tb.appendChild(d); });
+  if(!tb.children.length) tb.innerHTML='<span class="hint">No patches yet.</span>';
+}
+function setTool(t){ tool=t; document.querySelectorAll("#tools [data-tool]").forEach(b=>b.classList.toggle("on",b.dataset.tool===t)); hover=null; drawBoard(); }
+document.querySelectorAll("#tools [data-tool]").forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+function resize(w,h){ edit(()=>{ const l=L(); w=Math.max(1,Math.min(16,w|0)); h=Math.max(1,Math.min(16,h|0)); const g=[]; for(let y=0;y<h;y++) g.push((l.grid[y]||"").padEnd(w,".").slice(0,w)); l.grid=g; l.width=w; l.height=h;
+  for(const key of ["walls","delta","ohm"]) l[key]=l[key].filter(e=>parseEdge(e).every(([x,y])=>x<w&&y<h)); }); }
+$("w").onchange=e=>resize(+e.target.value,L().height); $("h").onchange=e=>resize(L().width,+e.target.value);
+$("bFill").onclick=()=>edit(()=>{ const l=L(); l.grid=l.grid.map(r=>r.replace(/\./g,"#")); });
+$("bClearP").onclick=()=>{ if(confirm("Remove all patches of this level (the frame stays)?")) edit(()=>{ const l=L(); l.grid=l.grid.map(r=>r.replace(/[^.#]/g,"#")); curLetter="A"; }); };
+$("bTrim").onclick=()=>edit(()=>{ const l=L(); const f=frameCells(l); if(!f.length) return; const x0=Math.min(...f.map(c=>c[0])), y0=Math.min(...f.map(c=>c[1])), x1=Math.max(...f.map(c=>c[0])), y1=Math.max(...f.map(c=>c[1]));
+  l.grid=l.grid.slice(y0,y1+1).map(r=>r.slice(x0,x1+1)); l.width=x1-x0+1; l.height=y1-y0+1;
+  for(const key of ["walls","delta","ohm"]) l[key]=l[key].map(e=>parseEdge(e).map(([x,y])=>(x-x0)+","+(y-y0)).join("|")); });
+$("bNewP").onclick=()=>{ const c=nextFreeLetter(L()); if(!c) return toast("No more patch letters."); curLetter=c; setTool("paint"); renderChips(); };
+
+// ---------------------------------------------------------------- map
+const mc=$("map"), mx=mc.getContext("2d"); let mapScale=.5, mapDrag=null;
+function slotOrder(){ const o=[]; for(let c=0;c<data.chapterNames.length;c++) data.levels.forEach((l,i)=>{ if(l.chapter===c) o.push(i); }); return o; }
+function drawMap(){
+  // Same layout as the game's Quilt Map: one quilt piece per chapter, 5 x 2 squares in snake order.
+  const nC=data.chapterNames.length, PW=1078, PH=300, GAP=70, W0=PW+60, H0=nC*(PH+GAP)+30;
+  const wrapW=$("vMap").clientWidth-24; mapScale=Math.min(1,Math.max(.35,wrapW/W0)); const W=W0*mapScale,H=H0*mapScale,dpr=window.devicePixelRatio||1;
+  mc.width=W*dpr; mc.height=H*dpr; mc.style.width=W+"px"; mc.style.height=H+"px"; mx.setTransform(dpr*mapScale,0,0,dpr*mapScale,0,0);
+  mx.fillStyle="#4B4594"; mx.fillRect(0,0,W0,H0); mapHits=[];
+  for(let c=0;c<nC;c++){
+    const x0=30, y0=50+c*(PH+GAP); const ids=data.levels.map((l,i)=>[l,i]).filter(([l])=>l.chapter===c);
+    mx.fillStyle=CHAP_TINT[c]; rr(x0,y0,PW,PH,30); mx.fill(); mx.strokeStyle="#2B2550"; mx.lineWidth=5; mx.stroke();
+    mx.fillStyle="#2B2550"; rr(x0+24,y0-34,Math.max(260,data.chapterNames[c].length*13+140),52,16); mx.fill();
+    mx.fillStyle="#fff"; mx.font="700 21px Segoe UI, sans-serif"; mx.textAlign="left"; mx.textBaseline="middle"; mx.fillText("Chapter "+(c+1)+" · "+data.chapterNames[c]+"  ("+ids.length+"/10)",x0+42,y0-8);
+    const cell=k=>{ const row=Math.floor(k/5), col=row%2===0?k%5:4-k%5; return [x0+19+col*208+104, y0+22+row*138+64]; };
+    mx.strokeStyle="#FFF3D6"; mx.lineWidth=5; mx.setLineDash([14,10]); mx.beginPath(); ids.slice(0,10).forEach((_,k)=>{ const [x,y]=cell(k); k?mx.lineTo(x,y):mx.moveTo(x,y); }); mx.stroke(); mx.setLineDash([]);
+    for(let k=0;k<10;k++){ if(k<ids.length) continue; const [x,y]=cell(k); mx.strokeStyle="rgba(255,255,255,.5)"; mx.lineWidth=3; mx.setLineDash([8,7]); rr(x-40,y-40,80,80,18); mx.stroke(); mx.setLineDash([]); }
+    ids.forEach(([l,i],k)=>{ if(k>=10) return; const [x,y]=cell(k), r=i===sel?44:37;
+      mx.fillStyle="rgba(0,0,0,.25)"; shape(x,y+6,r,l.bonus); mx.fill();
+      mx.fillStyle=i===sel?"#FFC93C":"#FFF6E5"; shape(x,y,r,l.bonus); mx.fill(); mx.lineWidth=5; mx.strokeStyle="#2B2550"; if(l.bonus) mx.setLineDash([9,7]); mx.stroke(); mx.setLineDash([]);
+      mx.fillStyle="#2B2550"; mx.font=`800 ${i===sel?32:27}px Segoe UI, sans-serif`; mx.textAlign="center"; mx.textBaseline="middle"; mx.fillText(l.id,x,y+1);
+      mx.fillStyle=DIFF_COL[l.difficulty-1]; mx.beginPath(); mx.arc(x+r*.75,y-r*.75,12,0,7); mx.fill(); mx.lineWidth=3; mx.stroke();
+      mx.fillStyle="#2B2550"; mx.font="800 13px Segoe UI, sans-serif"; mx.fillText(l.difficulty,x+r*.75,y-r*.75+1);
+      const mech=(l.walls.length?"W":"")+(l.delta.length?"Δ":"")+(l.ohm.length?"Ω":""); if(mech){ mx.fillStyle="#2B2550"; rr(x-24,y+r-2,48,22,8); mx.fill(); mx.fillStyle="#fff"; mx.font="700 13px Segoe UI, sans-serif"; mx.fillText(mech,x,y+r+9); }
+      mapHits.push({i,x,y}); });
+  }
+}
+let mapHits=[];
+function rr(x,y,w,h,r){ mx.beginPath(); mx.roundRect?mx.roundRect(x,y,w,h,r):mx.rect(x,y,w,h); }
+function shape(x,y,r,sq){ if(sq) rr(x-r,y-r,2*r,2*r,22); else { mx.beginPath(); mx.arc(x,y,r,0,7); } }
+function mapPos(e){ const b=mc.getBoundingClientRect(); return [(e.clientX-b.left)/mapScale,(e.clientY-b.top)/mapScale]; }
+mc.addEventListener("pointerdown",e=>{ const [x,y]=mapPos(e); const h=mapHits.find(h=>Math.abs(h.x-x)<45&&Math.abs(h.y-y)<45); if(!h) return; sel=h.i; pickLetter(); solveCache=null; showSol=false; refresh(); });
+function renderChapNames(){ const box=$("chapnames"); box.innerHTML=""; box.style.gridTemplateColumns="repeat("+Math.min(4,data.chapterNames.length+1)+",1fr)"; data.chapterNames.forEach((n,c)=>{ const d=document.createElement("div"); d.innerHTML=`<label>Chapter ${c+1} name</label>`; const i=document.createElement("input"); i.type="text"; i.value=n; i.onchange=()=>edit(()=>data.chapterNames[c]=i.value); d.appendChild(i); box.appendChild(d); });
+  const add=document.createElement("div"); add.innerHTML='<label>&nbsp;</label>'; const b=document.createElement("button"); b.textContent="+ Add chapter"; b.onclick=()=>edit(()=>data.chapterNames.push("Chapter "+(data.chapterNames.length+1))); add.appendChild(b); box.appendChild(add); }
+
+// ---------------------------------------------------------------- tabs / refresh
+function showTab(t){ tab=t; $("vBoard").hidden=t!=="board"; $("vMap").hidden=t!=="map"; $("vHelp").hidden=t!=="help"; $("tBoard").classList.toggle("on",t==="board"); $("tMap").classList.toggle("on",t==="map"); $("tHelp").classList.toggle("on",t==="help"); refresh(); }
+$("tBoard").onclick=()=>showTab("board"); $("tMap").onclick=()=>showTab("map"); $("tHelp").onclick=()=>showTab("help");
+function refresh(){
+  if(!data) return; renderList(); renderProps();
+  const l=L(); $("w").value=l.width; $("h").value=l.height;
+  if(tab==="board"){ renderChips(); drawBoard(); } else if(tab==="map"){ renderChapNames(); drawMap(); }
+  $("bUndo").disabled=!undoStack.length; $("bRedo").disabled=!redoStack.length;
+}
+window.addEventListener("resize",()=>refresh());
+
+// ---------------------------------------------------------------- files
+function serialize(){
+  const out={version:1,chapterNames:data.chapterNames,levels:data.levels.map(l=>({id:l.id,name:l.name,title:l.title,brief:l.brief,difficulty:l.difficulty,bonus:l.bonus,unlockAfter:l.bonus?l.unlockAfter:0,chapter:l.chapter,mapX:Math.round(l.mapX),mapY:Math.round(l.mapY),width:l.width,height:l.height,grid:l.grid,walls:l.walls,delta:l.delta,ohm:l.ohm,sourceRow:l.sourceRow,provenance:l.provenance}))};
+  return JSON.stringify(out,null,1).replace(/\[\n\s*([^\[\]{}]*?)\n\s*\]/g,(m,inner)=>inner.includes('"')&&!inner.includes('":')?"[ "+inner.replace(/\n\s*/g," ")+" ]":m)
+    .replace(/"grid": \[ (.*?) \]/g,(m,rows)=>'"grid": [\n   '+rows.split(", ").join(",\n   ")+"\n  ]");
+}
+function blockingErrors(){ const bad=[]; data.levels.forEach((l,i)=>{ const {E}=check(l,i); if(E.length) bad.push(l.id+" ("+E[0]+")"); }); return bad; }
+async function save(){
+  const bad=blockingErrors(); const g=globalIssues().filter(s=>s.startsWith("Chapter"));
+  if((bad.length||g.length) && !confirm("Some levels still have problems:\n\n"+bad.concat(g).slice(0,8).join("\n")+"\n\nThe game skips levels.json and falls back to the built-in levels if a level has an empty frame or no patches. Save anyway?")) return;
+  const text=serialize();
+  if(fileHandle){ try{ const w=await fileHandle.createWritable(); await w.write(text); await w.close(); setDirty(false); try{localStorage.removeItem(STORE);}catch(e){} setStatus("Saved to "+fileHandle.name+" at "+new Date().toLocaleTimeString()); toast("Saved. Unity reloads it when you switch back."); return; }catch(e){ toast("Could not write the file: "+e.message); } }
+  if(window.showSaveFilePicker){ try{ fileHandle=await window.showSaveFilePicker({suggestedName:"levels.json",types:[{description:"Levels",accept:{"application/json":[".json"]}}]}); return save(); }catch(e){ if(e.name==="AbortError") return; } }
+  download(); }
+function download(){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([serialize()],{type:"application/json"})); a.download="levels.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast("Downloaded. Copy it to Assets/Resources/LevelData/levels.json"); setDirty(false); }
+async function openFile(){
+  if(dirty && !confirm("You have unsaved changes. Open another file anyway?")) return;
+  if(window.showOpenFilePicker){ try{ const [h]=await window.showOpenFilePicker({types:[{description:"Levels",accept:{"application/json":[".json"]}}]}); const f=await h.getFile(); loadData(JSON.parse(await f.text()),"Linked to "+h.name+" — Save writes into it"); fileHandle=h; return; }catch(e){ if(e.name==="AbortError") return; if(e instanceof SyntaxError) return alert("This file is not valid JSON: "+e.message); } }
+  $("fileIn").click(); }
+$("fileIn").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ loadData(JSON.parse(await f.text()),"Opened "+f.name+" (this browser can't write back: Save downloads a copy)"); }catch(err){ alert("Could not read: "+err.message); } e.target.value=""; };
+$("bOpen").onclick=openFile; $("bSave").onclick=save; $("bDownload").onclick=download; $("bUndo").onclick=undo; $("bRedo").onclick=redo;
+$("bNew").onclick=()=>newLevel(false); $("bDup").onclick=()=>newLevel(true); $("bDel").onclick=delLevel; $("bUp").onclick=()=>moveSel(-1); $("bDown").onclick=()=>moveSel(1);
+window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){ e.preventDefault(); save(); return; }
+  if(typing) return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){ e.preventDefault(); redo(); return; }
+  if(e.altKey&&e.key==="ArrowUp"){ e.preventDefault(); moveSel(-1); return; }
+  if(e.altKey&&e.key==="ArrowDown"){ e.preventDefault(); moveSel(1); return; }
+  if(e.key==="ArrowUp"||e.key==="ArrowDown"){ e.preventDefault(); sel=Math.max(0,Math.min(data.levels.length-1,sel+(e.key==="ArrowUp"?-1:1))); pickLetter(); solveCache=null; showSol=false; refresh(); return; }
+  const k=e.key.toLowerCase(), map={f:"frame",p:"paint",e:"erase",w:"wall",d:"delta",o:"ohm"};
+  if(map[k]&&!e.ctrlKey&&!e.altKey){ setTool(map[k]); if(tab!=="board") showTab("board"); }
+  if(k==="n"&&!e.ctrlKey){ $("bNewP").click(); }
+});
+
+$("helpText").innerHTML=`
+<h3 style="color:var(--ink)">How it fits the game</h3>
+<p>The game reads <b>Assets/Resources/LevelData/levels.json</b>. This page edits that file. If the file is missing or broken, the game quietly uses its 13 built-in levels (Unity Console shows a warning).</p>
+<p><b>List order = play order.</b> A main order opens when the main order above it is finished. A bonus order opens after the order you pick in "Bonus opens after" (default: the main order above it). After a main order, "Next order" skips bonus orders. Instructor mode (F9 in game) opens everything.</p>
+<h3 style="color:var(--ink)">Drawing a level</h3>
+<p><b>Frame (F)</b>: click/drag to add frame cells, right-click or drag from a frame cell to remove. Dashed cream cells are frame cells with no patch yet.<br>
+<b>Patch (P)</b>: pick a letter (or <b>+ New patch</b>, key N) and paint the cells of one answer patch. Right-click erases. Alt+click a cell to pick its patch.<br>
+<b>Erase (E)</b>: takes the patch off a cell, the frame stays.<br>
+<b>Wall (W) / Delta (D) / Ohm (O)</b>: click the edge between two cells. Click again (or right-click) to remove. Wall: no patch may cross. Δ: the two patches must be different shapes. Ω: the same shape.</p>
+<p>Your painted patches are the reference answer (used for hints and "Show Granny"). The tray the player sees is every different shape among them. Press <b>Can it be solved?</b> to check that the shapes really cover the frame, and whether the answer is unique.</p>
+<h3 style="color:var(--ink)">Saving and testing</h3>
+<p>1. <b>Open levels.json</b> once and pick the file in the project. In Chrome or Edge, <b>Save</b> (Ctrl+S) then writes straight into it. In other browsers Save downloads a copy you put there yourself.<br>
+2. Switch to Unity; it reloads the file. Menu <b>Memory Shop › Test Level…</b> → <b>Reload</b> → <b>Play</b> on the level. It starts that level directly, with a throw-away save, so your real progress and coins don't change.<br>
+3. Unsaved edits are also kept in this browser as a draft, in case the tab closes.</p>
+<h3 style="color:var(--ink)">Keys</h3>
+<p>Ctrl+S save · Ctrl+Z / Ctrl+Y undo/redo · ↑/↓ pick level · Alt+↑/↓ move level · F P E W D O tools · N new patch</p>
+<p>The customer story (Granny Lanh's lines) for each order number lives in StoryBook.cs; new order numbers get a generic story.</p>`;
+
+// ---------------------------------------------------------------- start
+(function start(){
+  let draft=null; try{ draft=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(e){}
+  if(draft && confirm("Restore the unsaved draft from last time?")){ loadData(draft,"Restored draft (not linked to a file: press Open levels.json, then Save)"); setDirty(true); }
+  else if(DEFAULT_DATA) loadData(DEFAULT_DATA,"Built-in copy of the game levels (press Open levels.json to link the real file)");
+  else loadData({levels:[{id:1,name:"New order",width:4,height:4,grid:["####","####","####","####"]}]},"New file");
+  setTool("paint");
+})();
+</script>
+</body>
+</html>

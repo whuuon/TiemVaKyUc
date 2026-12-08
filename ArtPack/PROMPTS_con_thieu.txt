@@ -1,0 +1,29 @@
+Dear Threads – painted art still needed (AI image tool, attach the title image as style reference)
+==========================================================================================
+
+Shared opening line for every prompt:
+Same art style, thick dark-navy outlines and candy colours as the attached "Dear Threads" title image. No text, no logo, no UI.
+
+1) Workshop room background (Main menu, menus)  – 1920x1080, NO characters
+   Cosy sewing shop interior, big arched window on the left, teal cabinets with thread spools on the right,
+   purple tiled floor, plants, warm light rays. Empty centre space for characters. Landscape.
+
+2) Sewing table background (puzzle screen) – 1920x1080, top-down view
+   A wooden sewing table seen from above, a few spools, scissors and pins near the edges,
+   large empty middle area. Soft and not busy.
+
+3) Mr. Bao's shop counter background – 1920x1080, NO characters
+   Fabric shop counter with rolls of patterned fabric on shelves, bunting, hanging lamps. Empty centre.
+
+4) Finished mended items for the Memory Album – one PNG each, transparent background, centred object
+   a) a picnic blanket with two bright new patches
+   b) a teddy bear with a newly stitched patchwork ear
+   c) a window curtain with patched corner
+   (one more per new order you add)
+
+5) Customer face stickers – transparent background, head and shoulders, same sticker look as Mai's pin
+   a) Little Bin – cheerful 6-year-old boy, messy black hair, hugging nothing (just the bust)
+   b) Mr. Tung – kind old man, white moustache, flat cap, cardigan
+
+Optional
+6) Mai without apron + separate aprons in 4 colours (only if you want outfits to show on her body).

@@ -9,7 +9,7 @@ Level 08: solved / 33 nodes / 5 ms
 Level 09: solved / 9 nodes / 2 ms
 Level 10: solved / 20 nodes / 3 ms
 Level 11: solved / 17 nodes / 3 ms
-Level 12: solved / 56 nodes / 6 ms
+Level 12: solved / 56 nodes / 5 ms
 Level 13: solved / 8 nodes / 5 ms
 Level 14: solved / 10 nodes / 4 ms
 Level 15: solved / 38 nodes / 4 ms
